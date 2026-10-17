@@ -12,8 +12,6 @@
   formula, augmented-triad partition) rather than only their numerical instances.
 - **Broaden the audit.** Classify every vertical pitch-class set, every voice-leading interval
   and every set class, and add each new claim to `src/analyze_musicxml.py`.
-- **Rebuild the PDF** from the updated LaTeX source. This needs LuaLaTeX with the Linux
-  Libertine O and Lato fonts.
 - **Listen.** Render or record the piece and test whether the meter palindrome is audible, or
   only a structure on paper.
 
