@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you refer to this study, please cite it as below. All rights reserved; see LICENSE."
+title: "The Symmetry Architecture of Merkurius: a mathematical study of Merkurius (1996) for piano"
+authors:
+  - family-names: Yamba
+    given-names: Christopher
+version: "1.0"
+date-released: 2026-10-17
+repository-code: "https://github.com/cyamba/merkurius-mathematical-study"
+keywords:
+  - mathematical music theory
+  - counterpoint
+  - group theory
+  - Burnside's lemma
+  - composition

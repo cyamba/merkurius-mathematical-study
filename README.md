@@ -1,0 +1,102 @@
+# *Merkurius*: a mathematical study
+
+*Merkurius* (1996) is a piece for solo piano by Christopher Yamba, from *Planeterna*, a cycle of
+works named after planets and moons of the solar system. This repository reads the score as a
+mathematical object. Its meter, motifs, harmony and counterpoint turn out to be built from a
+small set of exact symmetries.
+
+**Read the article:** [*The Symmetry Architecture of Merkurius*](paper/Merkurius_Mathematical_Analysis.pdf) (PDF, 17 pages)
+
+![Bars 5 to 26 and bars 48 down to 27 have identical time signatures, column by column.](paper/figures/01_meter_palindrome.png)
+
+## The piece
+
+*Merkurius* was written in 1996, while Christopher Yamba studied composition with Peter Lyne at
+Kapellsberg in Härnösand, Sweden. It belongs to *Planeterna* ("The Planets"), together with
+*Charon* for piano and *Ganymedes* for piano, piccolo and cello. The composer did not yet know
+Holst's *The Planets* when the cycle was written. Of the three works, *Merkurius* is perhaps the
+most mathematical.
+
+Thirty years later, while archiving old compositions, the composer found it more interesting to
+analyse them than to file them away. This study is the first result. For more background, see
+[docs/history.md](docs/history.md).
+
+## What the analysis finds
+
+Each finding below is checked by machine against the score (see [Verify it yourself](#verify-it-yourself)).
+
+- **A 44-bar meter palindrome.** Bars 5–48 have the same sequence of time signatures forwards
+  and backwards: bar *m* matches bar 53 − *m*.
+- **Motif families under inversion and retrograde.** A 20-note line on five pitch classes
+  appears in two exact retrograde pairs (bars 6/34 and 19/47). The inversion that links the
+  pairs differs at exactly one note. A second line, on four pitch classes, appears exactly as
+  original, inversion and retrograde (bars 4/17/36).
+- **Lydian into Mixolydian.** Chromatic inversion maps the full E Lydian collection onto
+  E Mixolydian.
+- **Counterpoint with a fixed interval.** In bar 1, one hand descends by semitones while the
+  other rises by major sevenths. Because these steps are equal mod 12, the interval between the
+  hands stays a major sixth (mod octaves) on every beat.
+- **Whole-tone harmony from augmented triads.** Bars 13, 26 and 40 split a whole-tone
+  collection into two complementary augmented triads.
+- **Counting the design space.** Burnside's lemma counts the genuinely different orderings and
+  rhythms; for example, there are 304 classes of marked five-note phrases. A modular formula
+  explains a 35-event supercycle, formed where a five-note cycle meets a repeated note every
+  seven events.
+
+## Repository layout
+
+```
+paper/    the article: LaTeX source, PDF, and figures/ (PDF for print, PNG for the web)
+score/    Merkurius itself: the analysed MusicXML, and original/ with photos of the score
+data/     tables extracted from the score: bar-by-bar overview, the 20-note motif words
+src/      Python: score audit, exhaustive checks of the mathematics, figure generator
+lean/     Lean 4 + Mathlib statements of the main facts (draft, not yet compiled)
+docs/     history of the piece and the Planeterna cycle; roadmap
+```
+
+## Verify it yourself
+
+You need Python 3.11 or later. Both checks use only the standard library:
+
+```bash
+make check
+```
+
+- `src/analyze_musicxml.py` parses `score/Merkurius.musicxml` and re-derives the facts above
+  from the notes: the 51 bars, the meter palindrome, the note counts, the motif transformations
+  (including the one-note deviation in bar 19) and the vertical intervals.
+- `src/verify_math.py` checks the combinatorial claims exhaustively: the Burnside counts for
+  n ≤ 6, the 304 marked phrase classes, and the period-35 supercycle.
+
+Regenerating the figures needs numpy and matplotlib. Rebuilding the article needs LuaLaTeX
+with the Linux Libertine O and Lato fonts.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+make figures PYTHON=.venv/bin/python
+make paper
+```
+
+## Status and caveats
+
+- The analysis covers the 2026 MusicXML transcription of the score, made with
+  [simple-yamba-music-pipeline](https://github.com/cyamba/simple-yamba-music-pipeline). Where
+  a single note breaks an otherwise exact construction, as in bar 19, the original score has
+  the final word. The page with bars 11–21 has not been photographed yet.
+- `lean/Merkurius.lean` has not yet been compiled against Mathlib. Only the Python checks have
+  actually been run.
+- The article keeps three things apart: what the score literally contains, what is
+  interpretation, and what is mathematical extension. It makes no claim of historical novelty.
+
+What comes next, including compositional techniques derived from *Merkurius* and new pieces:
+[docs/roadmap.md](docs/roadmap.md).
+
+## Copyright
+
+*Merkurius* © 1996 Christopher Yamba. The study, including its text, figures, code, proofs and
+data, © 2026 Christopher Yamba. **All rights reserved.**
+
+This work is shared publicly as art and research, but it is **not open source**. You are welcome
+to read it, study it privately and quote it briefly with attribution. Performing, recording,
+republishing, adapting or reusing any part of it needs written permission; see
+[LICENSE](LICENSE). To ask, contact [github.com/cyamba](https://github.com/cyamba).
