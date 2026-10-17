@@ -1,0 +1,381 @@
+% Copyright (c) 2026 Christopher Yamba. All rights reserved. See LICENSE.
+% Merkurius (c) 1996 Christopher Yamba.
+\documentclass[10pt,a4paper,oneside]{article}
+\usepackage[margin=23mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Linux Libertine O}
+\setsansfont{Lato}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,graphicx,booktabs,array,longtable,multicol}
+\usepackage{enumitem,xcolor,hyperref,cleveref,fancyhdr,titlesec,float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{listings}
+\definecolor{navy}{HTML}{142840}
+\definecolor{teal}{HTML}{117E83}
+\definecolor{violet}{HTML}{785E9A}
+\definecolor{rust}{HTML}{AA4654}
+\definecolor{muted}{HTML}{6C7583}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy,pdftitle={The Symmetry Architecture of Merkurius},pdfauthor={Christopher Yamba and analytical collaboration with ChatGPT}}
+\titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{navy}}{\thesubsection}{.75em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsubsection}{.75em}{}
+\titlespacing{\section}{0pt}{17pt}{9pt}
+\titlespacing{\subsection}{0pt}{12pt}{5pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setcounter{tocdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize YAMBA / OPEN MATHEMATICS}
+\fancyhead[R]{\sffamily\footnotesize MERKURIUS: SYMMETRY ARCHITECTURE}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Observation}
+\newcommand{\pc}{\mathbb Z_{12}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\operatorname{Fix}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\Iop}{\mathsf I}
+\newcommand{\Top}{\mathsf T}
+\newcommand{\fig}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth]{figures/#1.pdf}\caption{#3}\label{fig:#1}\end{figure}}
+\newcommand{\src}{\textsf{MusicXML}}
+\renewcommand{\arraystretch}{1.15}
+\begin{document}
+\begin{titlepage}
+\vspace*{15mm}
+{\sffamily\fontsize{12}{15}\selectfont\color{teal} MUSICAL STRUCTURE \quad\textbullet\quad MATHEMATICAL MUSIC THEORY \quad\textbullet\quad GENERATIVE DESIGN}\par
+\vspace{12mm}
+{\sffamily\bfseries\fontsize{30}{36}\selectfont\color{navy} The Symmetry Architecture\\of \emph{Merkurius}}\par
+\vspace{10mm}
+{\Large\color{muted} Counterpoint, mirrored meter, pitch-class groups,\\Burnside enumeration and compositional universes}\par
+\vspace{18mm}
+\begin{tikzpicture}[scale=1.02]
+\draw[navy,line width=1.2pt] (0,0) circle (2.1);
+\foreach \j in {0,...,11} {\pgfmathsetmacro{\angle}{90-30*\j}\coordinate (p\j) at (\angle:2.1);\fill[teal!70!navy] (p\j) circle (2.3pt);}
+\draw[teal,line width=2pt] (p0)--(p4)--(p8)--cycle;
+\draw[violet,line width=2pt] (p2)--(p6)--(p10)--cycle;
+\node[navy,align=center] at (0,0) {pitch-class\\symmetry};
+\begin{scope}[xshift=5cm]
+\foreach \i in {0,...,4} {\draw[navy!25] (0,\i*.48)--(4.6,\i*.48);}
+\foreach \i/\y in {0/1,1/1,2/2,3/4,4/3,5/0,6/1,7/1,8/2,9/4,10/3,11/0,12/1,13/1,14/2,15/2,16/3,17/0,18/1,19/4} {\fill[teal!90!navy] ({.2+\i*.22},{\y*.48}) circle (2pt);}
+\node[navy] at (2.2,-.45) {motif / rhythmic structure};
+\end{scope}
+\end{tikzpicture}
+\vfill
+{\large\textbf{Composer: Christopher Yamba}}\par
+{\normalsize Mathematical and music-theoretical study prepared collaboratively with ChatGPT}\par
+\vspace{3mm}
+{\small October 17, 2026 \quad\textbullet\quad Research edition 1.0}\par
+\vspace{5mm}
+{\footnotesize Evidence: 51-measure MusicXML score of \emph{Merkurius} (1996), from the piano cycle \emph{Planeterna}, written while the composer studied composition with Peter Lyne at Kapellsberg, Härnösand. The date is the composer's own account; the analysis concerns the 2026 digital transcription.}\par
+\vspace{3mm}
+{\footnotesize\color{muted} \emph{Merkurius} \copyright\ 1996 Christopher Yamba. This study, its text, figures and code \copyright\ 2026 Christopher Yamba. All rights reserved.}\par
+\end{titlepage}
+
+\begin{abstract}
+We investigate \emph{Merkurius}, a contrapuntal piano composition attributed by its composer to his teenage years, as a structured system of transformations operating at several musical scales. Analysis of its current 51-measure MusicXML transcription establishes an exact 44-measure palindrome of \emph{meter labels}, from measures 5 through 48, centred between measures 26 and 27. A 20-note five-pitch-class cell occurs in two exactly reversed pairs (measures 6/34 and 19/47); the nominal inversion linking the pairs differs at one pitch-class event. A second 20-note four-class family has exact original, inversion and retrograde exemplars (measures 4/17/36). The opening contrapuntal engine preserves a major-sixth pitch-class interval by pairing descending semitones with ascending major sevenths. Three passages (measures 13, 26 and 40) partition a whole-tone collection into complementary augmented triads. We develop a group-theoretic language for these observations; use Burnside's lemma to enumerate inequivalent pitch permutations, marked rhythms and multivoice patterns; prove a modular period formula for cyclic motifs with periodic duplications; and derive a parameterised compositional design space. We separate literal properties of the source from interpretative hypotheses and abstract extensions. A Lean 4 companion supplies machine-checkable candidate statements, although the build environment did not contain Lean and the file has not been compilation-verified.
+\end{abstract}
+\tableofcontents
+\newpage
+
+\section{The object of study: score, evidence, and method}
+This study treats the composer's digitally archived \emph{Merkurius} as a primary musical document, not as an illustration pasted onto a generic combinatorics argument. The analysed source is the \href{https://github.com/cyamba/simple-yamba-music-pipeline/blob/main/completed/Merkurius/Merkurius.musicxml}{\textsf{Merkurius MusicXML score on GitHub}} (repository \texttt{cyamba/simple-yamba-music-pipeline}). The retrieved Git blob begins \texttt{c6fe237b} (full SHA in the accompanying README); the XML states a MuseScore encoding date of 2026-10-08. The analytical claims below concern \emph{that particular transcription}. An original manuscript should eventually be collated against it, especially where an isolated note breaks an otherwise exact construction.
+
+The score contains 51 numbered measures, a single piano part on two staves, changing time signatures, both simultaneous notes and distinct contrapuntal lines. The extracted measure inventory has 457 pitched upper-staff events and 473 lower-staff events. We use event rather than sounding voice because chords create multiple simultaneous events. Rests, chord continuations, octave notation and enharmonic spellings require careful interpretation.
+
+\begin{definition}[Encoded note event]
+A pitched event is a tuple $e=(b,t,s,p,d)$: measure $b$, onset $t$ measured in sixteenth-note ticks from the measure beginning, staff $s\in\{U,L\}$, MIDI pitch $p\in\Z$ and duration $d\in\mathbb N$. For chromatic pitch-class analysis we project $\pi(p)=p\bmod12\in\pc$. For rhythmic symmetry we retain the local meter and onsets; for registral counterpoint we retain the actual $p$.
+\end{definition}
+The source sometimes uses chords in one staff while the other moves in fast sixteenths. Therefore, an ``upper melody'' is not always the upper \emph{staff}: notably the 20-note scalar patterns are in the lower staff in measures 4 and 6, and in the upper staff in measures 17 and 19. A line crossing staff or changing register is not thereby a change of musical idea.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{.23\linewidth}p{.70\linewidth}@{}}\toprule
+Analytical level & Preserved and measured properties\\\midrule
+Temporal form & Meter, bar duration, onset positions, rhythmic palindromes\\
+Melodic syntax & Ordered pitch classes, degree permutations, cyclic repetitions, retrograde\\
+Harmonic/counterpoint & Simultaneous interval classes, registral motion, chord partitions\\
+Transformational & Chromatic $T/I$ operations, voice exchange, time reversal, stabilisers\\
+Generative & Scales, permutation length, rhythmic masks, parts, constraints, equivalence\\\bottomrule
+\end{tabular}\caption{Five distinct analytical levels. A symmetry at one level need not be exact at another.}\end{table}
+
+\section{The hidden architectural palindrome}
+\subsection{A 44-measure meter reflection}
+Write $\mu_b$ for the time signature of measure $b$, as a label such as $5/8$ or $4/4$. The score yields an unexpectedly strong formal relation.
+\begin{proposition}[Exact meter palindrome, source-specific]\label{prop:meter}
+For every integer $b\in\{5,6,\ldots,26\}$,
+\[\boxed{\mu_b=\mu_{53-b}.}\]
+Thus the 44-measure passage $5,6,\ldots,48$ has a perfectly palindromic meter sequence about the boundary between measures 26 and 27.
+\end{proposition}
+\begin{proof}
+The source's successive time signatures in measures 5--26 are
+\[\begin{split}
+&4/4,5/4,5/8,7/8,5/8,6/8,7/8,6/8,5/8,4/4,4/4,4/4,\\
+&5/4,4/4,5/4,5/8,7/8,5/8,6/8,7/8,6/8,5/8.
+\end{split}\]
+Measures 27--48 contain this list in reverse order. The paired measurement table and its illustration give the 22 finite checks. This establishes meter symmetry, not necessarily exact reversal of the notes in every corresponding bar.
+\end{proof}
+\fig{01_meter_palindrome}{1.0}{Each coloured tile displays an actual measure number and meter. The bottom row is read in reverse measure order; colours agree in all 22 columns. Measures 1--4 and 49--51 are outside the proven core.}
+The core is \emph{not} a claim that all 51 bars form a note-for-note palindrome. Nor is it enough to establish a global auditory retrograde: metre defines a temporal scaffold upon which the composer can place related, displaced, or modified pitch material. Its structural role is nevertheless unusually explicit. A plausible analytical reading is a reflected large form bounded by opening and closing material.
+
+\subsection{Texture, voice exchange and formal turning points}
+\fig{02_density}{1.0}{Number of pitched note events in each staff (not the count of independently notated voices). Measures 17--20 and 34--36 exhibit striking changes in which staff bears the rapid activity. The dashed line denotes the meter axis.}
+The highest local densities occur where a 20-sixteenth motif is presented over a three-note chord; at measures 6 and 34 the lower line is rapid, while at measures 19 and 47 the upper line is rapid. In the score, twelve or more pitched events may also arise from repeated dyads, so high density is not always a single-note flourish. The distinction between \emph{voice distribution} and \emph{abstract thematic identity} is essential when interpreting this piano piece.
+
+\section{Two motif families under reflection and reversal}
+\subsection{Operations on pitch-class words}
+\begin{definition}[Chromatic inversion and temporal retrograde]
+For an ordered word $P=(p_1,\ldots,p_L)\in\pc^L$ and $a\in\pc$, define
+\[\Top_a(P)=(p_1+a,\ldots,p_L+a),\qquad
+\Iop_a(P)=(a-p_1,\ldots,a-p_L),\]
+\[\Rop(P)=(p_L,\ldots,p_1).\]
+We write $\Iop=\Iop_0$. The operations $\Rop$ and $\Iop$ are commuting involutions: $\Rop^2=\Iop^2=e$ and $\Rop\Iop=\Iop\Rop$.
+\end{definition}
+For a generic non-symmetric word these operations generate a four-element orbit governed by the Klein four-group $C_2\times C_2$. More generally the pitch-class transpositions and inversions $\Top_a,\Iop_a$ form a dihedral group of order 24, conventionally described as $T/I$; temporal reversal commutes with this group and extends it (on ordered words) by a factor $C_2$. No assertion that each resulting form must occur in a particular score is implied.
+
+\subsection{Five distinct pitch classes: the principal fast cell}
+In measure 6, the 20-event \emph{lower-staff} pitch-class sequence is
+{\small\[\begin{aligned}
+P_6=(&8,8,11,4,10,6,8,11,11,4,\\
+&10,6,8,11,4,4,10,6,8,11),
+\end{aligned}\]}
+with $C=0$. The five underlying unique notes are $G^\sharp,B,E,A^\sharp,F^\sharp$, or relative to E Lydian, the degree permutation
+\[\boxed{(3,5,1,4,2)}.\]
+The score also contains a 20-event upper-staff passage in measure 19, the lower-staff passage in measure 34, and a 20-event upper-staff passage in measure 47.
+\begin{proposition}[Exact pairs, near inversion]\label{prop:5note}
+In the extracted digital score,
+\[P_{34}=\Rop(P_6),\qquad P_{47}=\Rop(P_{19}).\]
+Furthermore $P_{19}$ agrees with $\Iop(P_6)$ at 19 of its 20 event positions, but at position 19 (one-based) the score has pitch class 8 instead of the strictly expected pitch class 4.
+\end{proposition}
+\begin{proof}
+Event-by-event comparison of the source lists shows equalities under reversal. The chromatic inversion check produces exactly one mismatch, at event 19, $E\mapsto G^\sharp$ relative to the strict inversion word. This is a comparison of pitch classes, not an assertion of performance error.
+\end{proof}
+\fig{03_motif_pianoroll}{1.0}{Piano-roll representation of all four 20-event passages (pitch class, not octave). The highlighted red cells mark the corresponding one-event departure from the mathematically exact inversion quartet. The two reverse relationships are exact.}
+The interesting question is not whether to ``repair'' this note but whether the divergence is intentional variation, a transcription discrepancy, or an element of a more elaborate compositional constraint. \textbf{The score alone cannot choose among these interpretations.} The nearly perfect transformation is itself musically informative.
+
+\subsection{Four-note pitch-class family: a second exact system}
+A different cell (measure 4, lower staff) uses the four classes $\{G^\sharp,C^\sharp,F^\sharp,B\}$. Its event word is presented in the figure below. The measure-17 \emph{upper-staff} word is exactly $\Iop(P_4)$, and the measure-36 \emph{lower-staff} word is exactly $\Rop(P_4)$.
+\begin{proposition}[Independent exact instances]\label{prop:4note}
+$P_{17}=\Iop(P_4)$ and $P_{36}=\Rop(P_4)$, with all three words containing 20 pitched events.
+\end{proposition}
+\fig{04_four_note_family}{1.0}{A second family with four distinct pitch classes. Inversion (measure 17) and retrograde (measure 36) are verified exactly, in contrast to the single mutation found in the five-class family.}
+These two materials have related generative behaviour (few pitch classes, patterned duplication, rigid transformations), but they are not identical seed motifs. A responsible analysis should not conflate them into a single unmodified five-tone row.
+
+\section{Mode selection: from E Lydian to E Mixolydian}
+\begin{definition}[Mode as a pitch-class collection]
+With $C=0$, define
+\[L_E=\{1,3,4,6,8,10,11\}\quad\text{(E Lydian)},\]
+\[M_E=\{1,2,4,6,8,9,11\}\quad\text{(E Mixolydian)}.
+\]
+\end{definition}
+\begin{theorem}[Exact modal mapping by chromatic inversion]\label{thm:modes}
+\[\boxed{\Iop_0(L_E)=M_E.}\]
+\end{theorem}
+\begin{proof}
+Negating the seven members of $L_E$ modulo 12 gives
+$\{-1,-3,-4,-6,-8,-10,-11\}=\{11,9,8,6,4,2,1\}=M_E$.
+\end{proof}
+\fig{07_modal_inversion}{.96}{Chromatic inversion of the full seven-note E-Lydian collection produces the complete E-Mixolydian pitch-class collection. The motif itself uses five notes; this is a relation between their compatible seven-note parent collections.}
+This gives a concrete explanation for the composer's recollection of a modal shift accompanying a mirror operation. The inversion does not preserve pitch-function degree labels: the original measure-6 seed is $(3,5,1,4,2)$ in E Lydian, whereas the inverted seed $E,C^\sharp,G^\sharp,D,F^\sharp$ has scale-degree labels $(1,6,3,7,2)$ in E Mixolydian. That change of degree vocabulary is essential. The term ``inversion'' here refers to the \emph{twelve-semitone chromatic group}, not merely to reversal of an abstract index set $\{1,\dots,5\}$. Equating the two would produce incorrect counts and potentially misleading harmonic interpretations.
+
+\section{The counterpoint engine: invariant vertical intervals}
+\subsection{A striking construction in the first measure}
+The first four upper-staff notes are $A_7,A^\flat_7,G_7,G^\flat_7$: MIDI pitches $(117,116,115,114)$. Against them, the lower staff plays $C_4,B_4,B^\flat_5,A_6$: $(60,71,82,93)$. Thus the upper line moves down a semitone while the lower line rises by eleven semitones (a major seventh), step by step. The four upper-minus-lower pitch-class intervals are all $9\pmod{12}$, i.e., a major sixth modulo octaves. The pattern is repeated within the bar.
+\fig{05_contrary_interval}{1.0}{Measures are taken from the first four note attacks of measure 1. Registral separation narrows by an octave at every step, yet the pitch-class interval remains fixed at 9 semitones.}
+\begin{theorem}[Complementary-motion interval invariant]\label{thm:complement}
+Let simultaneous voices be integers $u_t=u_0-at$ and $\ell_t=\ell_0+(12k-a)t$, where $a,k\in\Z$. Then their vertical interval modulo 12 is constant:
+\[u_t-\ell_t\equiv u_0-\ell_0\pmod{12}.\]
+\end{theorem}
+\begin{proof}
+Subtract the trajectories: $u_t-\ell_t=u_0-\ell_0-12kt$.
+\end{proof}
+For the opening, $a=1$ and $k=1$. A closely related \emph{dual} mechanism occurs in measures 14 and 50: measure 14 descends by eleven semitones in the upper line while the lower rises by one; measure 50 reverses the corresponding gesture. Here the same pitch-class sixth is preserved, although the registral contour is reversed. This is a useful case of \emph{contrapuntal invariance by compensating motions}: horizontal leaps may be extreme while the vertical interval remains stable.
+
+\subsection{Intermediary minor sevenths and controlled perturbations}
+The lower line of measures 3 and 5 mixes large upward motions, including $+10$ semitones (a minor seventh), with register-changing leaps. The upper line descends predominantly in whole tones. An upper step of $-2$ against a lower step of $+10$ again produces a vertical change of $-12$, so the same invariant principle applies. However, not every onset is invariant. The eight aligned vertical pitch-class differences in measures 3 and 5 are
+\[(9,8,8,9,9,9,9,9).\]
+This detail prevents the mistaken claim that every passage obeys a perfectly constant vertical interval. The initial temporary change to class 8 and subsequent return to class 9 can be heard analytically as an interruption and restoration of the interval invariant. It is precisely the kind of local departure that distinguishes \emph{compositional technique} from a rigid mathematical exercise.
+
+\subsection{Fifths, fourths and chordal scaffolding}
+Measures 4, 6, 17, 19, 34, 36 and 47 juxtapose rapid ordered cells with widely spread chord tones, often organised around fifth-related stacks. For instance, the upper sustained chord of measure 6 consists of $E_6,B_6,F^\sharp_7$ (successive perfect fifths); the corresponding measure-19 supporting sonority is $F^\sharp_3,C^\sharp_4,G^\sharp_4$ in the opposite staff. The chord is not necessarily a functional major/minor triad; a chain of fifths may supply an acoustic and intervallic frame while the fast melody carries the transformational argument. This is an instance of \emph{counterpoint between harmonic skeleton and algorithmically ordered surface}.
+
+\section{Augmented triads, whole-tone sets, and local harmonic colour}
+In measure 13, the upper-staff sixteenths cycle through $A^\sharp,F^\sharp,D$; the lower-staff sixteenths cycle through $G^\sharp,E,C$. These are two augmented triads, one chromatic whole step above the other at aligned attacks, with a vertical interval of 2 mod 12 at all ten event positions. In measure 26 the corresponding collections are $\{E,G^\sharp,C\}$ and $\{D,F^\sharp,A^\sharp\}$, again with interval class 2 at every aligned attack. Measure 40 presents the same whole-tone resources in another ordering, with the same constant interval class. Measure 27 is related but has a four-semitone first aligned difference and two-semitone differences thereafter: this is not an exact vertical-second invariant from its first event.
+
+\begin{theorem}[Complementary augmented-triad decomposition]\label{thm:augmented}
+For any $r\in\pc$, let $A_r=\{r,r+4,r+8\}$ and $W_r=\{r,r+2,r+4,r+6,r+8,r+10\}$. Then
+\[\boxed{W_r=A_r\mathbin{\dot\cup} A_{r+2}.}\]
+\end{theorem}
+\begin{proof}
+$A_r$ contains the residues $r,r+4,r+8$; $A_{r+2}$ contains $r+2,r+6,r+10$. These six are distinct modulo 12, and their union is exactly $W_r$.
+\end{proof}
+\fig{06_whole_tone_partition}{.96}{Whole-tone hexachord partitioned into two complementary augmented triads. The bars named here use these very pitch-class resources; the coloured triangles are the triad partitions, not conventional tonic/dominant arrows.}
+This makes an important musical distinction: the whole-tone sonority is \emph{emergent from complementary contrapuntal parts}. It is not just a chord label assigned after the fact. One can derive its vertical consonance or dissonance profile, temporal phase, arpeggiation and voice exchange independently. In a generator, shifting one arpeggio phase changes the vertical series while leaving both triads unchanged; measure 27 hints at such an additional degree of freedom.
+
+\section{Five-note order, rhythmic uniqueness, and a 35-event supercycle}
+The 20 note-events of measure 6 involve five unique pitch classes. Of their twenty events, three are immediate repetitions introducing one extra note-event each, at event pairs $(1,2)$, $(8,9)$ and $(15,16)$, with one-based indices. Deleting the second event of each pair leaves 17 visits to the repeating cycle
+\[P=(G^\sharp,B,E,A^\sharp,F^\sharp)\equiv(3,5,1,4,2)_{E\text{-Lydian}}.\]
+Notice that \emph{seventeen} is not a multiple of five; the 20-event excerpt represents three full underlying cycles plus two extra cyclic visits. This gives a sharper description than ``a twenty-note permutation''.
+
+\begin{definition}[Periodic duplicated-cycle output]
+Let $P=(p_0,\dots,p_{n-1})$ consist of $n\ge2$ distinct symbols. For an event spacing $g\ge2$, define
+\[Y_t=P_{\,f_g(t)\bmod n},\qquad f_g(t)=t-\left\lceil\frac t g\right\rceil,\quad t\ge0.\]
+The construction repeats the first symbol and then introduces another adjacent duplicate at every $g$-event boundary.
+\end{definition}
+\begin{theorem}[Minimal period of a duplicated cyclic motif]\label{thm:period}
+When the seed symbols are all distinct and $g\ge3$, the infinite event sequence $Y$ has minimal period
+\[\boxed{T=\frac{ng}{\gcd(n,g-1)}.}\]
+\end{theorem}
+\begin{proof}
+One $g$-event block consumes $g-1$ steps of the underlying $n$-cycle, because one event is a duplication. As $g\ge3$ and the seed symbols are pairwise distinct, the adjacent-equality locations identify the block boundaries; hence a period must shift by an integer number $h$ of $g$-event blocks. The underlying phase returns precisely when $h(g-1)\equiv0\pmod n$. The least positive $h$ satisfying this congruence is $n/\gcd(n,g-1)$, giving $T=gh$.
+\end{proof}
+With $n=5$ and $g=7$, $\gcd(5,6)=1$ and $T=35$. The finite measure-6 passage is an excerpt of this theoretical 35-event extension, rather than a 35-event phrase actually present in that measure.
+\fig{08_duplication_period}{1.0}{Theoretically continuing measure 6's five-class cell under its seven-event duplication rule produces a 35-event supercycle. Labels are pitch classes; the second row repeats the first exactly. This extension is mathematical, not an additional claim about the written score.}
+This construction generalises readily to $n$ pitch classes, a duplication gap $g$ chosen independently of meter, and multiple marked-event patterns. The \emph{cross-period} $T$ is potentially more compositionally fertile than either the pitch cycle or the rhythmic pattern in isolation.
+
+\section{Counting with groups, stabilisers and Burnside's lemma}
+\subsection{The abstract diatonic model and a complete formula}
+Let $X_n$ be the set of all permutations of the labels $0,1,\ldots,n-1$, so $|X_n|=n!$. We define an \emph{abstract} index reflection $J_n(j)=n-1-j$, which \emph{is not} the same transformation as chromatic inversion modulo 12 in a concrete heptatonic scale. Let $I$ apply $J_n$ to every entry and $R$ reverse the order. The four transformations commute and act on $X_n$. Under the $C_2\times C_2$ group $G$, Burnside's lemma reads
+\[|X_n/G|=\frac1{|G|}\sum_{g\in G}|\F(g)|.\]
+\begin{theorem}[Abstract permutation orbit formula]\label{thm:burnside}
+For $n\ge2$, the number of equivalence classes of $n$ distinct diatonic labels under inversion and retrograde is
+\[\boxed{B(n)=\frac{n!+2^{\lfloor n/2\rfloor}\lfloor n/2\rfloor!}{4}.}\]
+\end{theorem}
+\begin{proof}
+The identity fixes $n!$ permutations. Retrograde alone fixes none, since a permutation with all distinct entries cannot read identically forwards and backwards for $n\ge2$. Inversion alone fixes none because not every label is a fixed point of $J_n$. A permutation is fixed by $RI$ exactly when opposing positions carry $J_n$-paired labels. There are $k=\lfloor n/2\rfloor$ disjoint pairs of labels; arrange those pairs in the $k$ paired positions ($k!$ choices), choose the orientation of each pair ($2^k$ choices), and place the unique fixed central label if $n$ is odd. Thus $|\F(RI)|=2^kk!$. Burnside gives the result.
+\end{proof}
+For $n=5$, $B(5)=(120+8)/4=\boxed{32}$. More finely, there are eight $RI$-fixed permutations, making four size-two orbits, with the other 112 permutations forming 28 size-four orbits. \emph{This is the correct abstract five-symbol Burnside count; simply dividing $5!$ by four would be wrong.}
+\fig{09_burnside_counts}{.86}{The rapid growth of labelled permutations compared with classes modulo retrograde and index inversion. Counts for $n=3,\ldots,6$ were additionally checked by exhaustive permutation enumeration.}
+
+\subsection{The concrete chromatic motif leads to a different count}
+Let $S=\{4,6,8,10,11\}$ denote the five pitch classes of measure 6, and $S'=\Iop(S)=\{1,2,4,6,8\}$. Because $S\ne S'$, a chromatic inversion does not preserve the set of all permutations of \emph{one} of these collections. To obtain a closed domain, take $\mathcal X=\operatorname{Perm}(S)\sqcup\operatorname{Perm}(S')$. Then $|\mathcal X|=2\cdot5!=240$. Under $e,R,I,RI$ the only fixed words are those of the identity: $R$ cannot fix a word of distinct notes, while $I$ and $RI$ exchange the two distinct collections. Thus
+\[\boxed{|\mathcal X/G|=240/4=60.}\]
+Both numbers are useful, but describe distinct problems: \textbf{32 classes} on one self-reflected abstract degree alphabet; \textbf{60 classes} on the two chromatically inversion-related pitch collections. For a \emph{particular generic seed} the four operations produce up to four forms; the written five-class cell has a near-inversion mutation, so its four extracted excerpts should not be called an exact four-member orbit.
+
+\subsection{Rhythmic marks: a second Burnside theorem}
+Take $n$ unique degrees and mark precisely $k$ of their positions for immediate duplication. A phrase object is a pair $(P,M)$ with $P\in X_n$ and $M\subseteq\{0,\ldots,n-1\}$, $|M|=k$. Let $R$ reverse both components and let $I$ transform the degree labels but leave the marks fixed.
+\begin{theorem}[Marked permutation phrase classes]\label{thm:masked}
+Let $h_{n,k}$ be the coefficient of $x^k$ in
+\[(1+x)^{n\bmod2}(1+x^2)^{\lfloor n/2\rfloor}.\]
+Then the number of $(P,M)$-classes under $G$ is
+\[\boxed{B(n,k)=\frac{n!\binom nk+2^{\lfloor n/2\rfloor}\lfloor n/2\rfloor!\,h_{n,k}}4.}\]
+\end{theorem}
+\begin{proof}
+The identity fixes all $n!\binom nk$ pairs. Neither $R$ nor $I$ can fix their permutation component. Under $RI$, the permutation must be one of the $2^{\lfloor n/2\rfloor}\lfloor n/2\rfloor!$ fixed permutations from \cref{thm:burnside}, and the mask must be palindromic. Each symmetric pair of positions contributes either zero or two marks, a central position (if any) zero or one, giving the generating function stated. Apply Burnside.
+\end{proof}
+For $n=5,k=3$, $h_{5,3}=2$ and
+\[B(5,3)=\frac{120\cdot10+8\cdot2}{4}=\boxed{304}.\]
+\textit{Scope warning:} this counts five-position marked seed phrases, not the full 20-event cyclic construction of measure 6. For that construction one must additionally specify the expansion length, rhythm phase, and whether retrograde is allowed to change the repetition schedule. Confusing these sample spaces leads to false ``unique piece'' counts.
+
+\subsection{Counting symmetric meters and duration strings}
+For length $L$ and $q$ allowed rhythmic symbols, the dihedral group of time rotations and retrogrades acts on $q^L$ words. Burnside's bracelet count is
+\[\boxed{\mathcal B_q(L)=\frac1{2L}\biggl[\sum_{d\mid L}\varphi(d)q^{L/d}+Q(L,q)\biggr]},\]
+where
+\[Q(L,q)=\begin{cases}
+Lq^{(L+1)/2}, & L\text{ odd},\\
+\frac L2\bigl(q^{L/2}+q^{L/2+1}\bigr), & L\text{ even}.
+\end{cases}\]
+\begin{proof}
+A rotation by $r$ fixes $q^{\gcd(L,r)}$ words; group rotations by cycle length to obtain the totient sum. Reflections of an odd polygon each fix $(L+1)/2$ positions; for even $L$ half of the reflections fix $L/2$ independent positions and half fix $L/2+1$. Divide their total fixed points by $2L$.
+\end{proof}
+This is an abstract extension: the score's \emph{measure-5-to-48} palindrome belongs to the fixed-point set of a particular \emph{reversal} acting on meter words, not necessarily to a cyclic necklace model. The theorem provides a principled way to count possible architectures before composing their notes.
+
+\section{A coherent mathematical universe of compositional objects}
+\subsection{From notes to transformations to multi-part music}
+A candidate composition may be represented as
+\[\mathcal C=(\mathcal S,P,\rho,V,H,\mathcal A),\]
+where $\mathcal S$ is a pitch collection, $P$ a melodic word, $\rho$ a rhythm/duration word, $V$ a distribution among voices and registers, $H$ a collection of simultaneous vertical-interval constraints, and $\mathcal A$ an architecture of measures and transformations. Different group actions operate on different coordinates: $T/I$ on chromatic pitch classes, $R$ on temporal order, symmetric groups on labellings and voices, and dihedral actions on cyclic rhythms. The ``universe'' depends on which operations are admitted as equivalences rather than as creative changes.
+\fig{10_composition_generator}{1.0}{A constructive reading of the score: interval collections, permutations, transformations, rhythm, and registral distribution are separable parameters subject to musical constraints.}
+\subsection{Families that preserve the Merkurius mechanism but change its sound}
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item \textbf{Interval-invariant contrary motion.} Choose $a$ and $k$ in \cref{thm:complement}. The opening uses $(-1,+11)$; alternatives include $(-2,+10)$, $(-3,+9)$ or $(-5,+7)$. Preserve the same vertical pitch class while completely changing the melodic contour and register.
+\item \textbf{Alternative harmonic partitions.} Replace complementary augmented triads with a pair of diminished-seventh tetrachords, complementary trichords of a hexatonic set, or cosets of another subgroup of $\pc$. Demand fixed vertical intervals on selected onsets and let others vary.
+\item \textbf{Other scale sizes.} Set $n=4,5,6,7,8$ (or 12 for full chromatic serialism). Order all $n$ unique degrees; explore the group orbits, then choose words by shape, tension and balance rather than enumerating them indiscriminately.
+\item \textbf{Rhythm and duration transformations.} Replace a single repeated pitch every seven events with repeated durations, accents, rests, syncopations, periodic augmentation/diminution or duration-palindrome constraints. Count phrase objects under the group action chosen for the actual rhythmic grammar.
+\item \textbf{More contrapuntal parts.} For $m=3,4,5$ voices, permit voice permutation, imitation lag, independent $T/I$ actions and vertical-interval matrices; require a bounded crossing count or controlled tension profile. The natural symmetry group can be a product or semidirect product, depending on the allowed independent transformations.
+\item \textbf{Formal and local symmetries as independent parameters.} Construct an exactly palindromic meter arc but introduce calibrated pitch anomalies, rhythmic phase shifts or voice exchanges. This models the instructive contrast between exact measure-5-to-48 meter symmetry and imperfect exact inversion of one fast cell.
+\end{enumerate}
+
+\subsection{New definitions for a research programme}
+\begin{definition}[Contrapuntal interval-invariance score]
+For an aligned pair of voices $(u_t,\ell_t)$ over $N$ attacks, define
+\[\operatorname{CIS}_k(u,\ell)=\frac1N\sum_{t=1}^N\mathbf1\bigl((u_t-\ell_t)\bmod12=k\bigr).\]
+The score equals one for the opening measure's $k=9$ pairs and for the aligned whole-tone examples at $k=2$ in measures 13, 26 and 40. It gives a quantitative measure of how strictly a piece preserves one chosen interval class.
+\end{definition}
+\begin{definition}[Transformation defect]
+For equal-length words $P,Q\in\pc^L$ and a proposed transformation $g$, define
+\[\Delta_g(P,Q)=\#\{j\in\{1,\dots,L\}:g(P)_j\ne Q_j\}.\]
+The measure-6-to-19 inversion defect is one; the measure-6-to-34 retrograde defect is zero. This deliberately simple statistic becomes informative when supplemented with melodic interval, register and harmonic severity of each change.
+\end{definition}
+\begin{definition}[Layered compositional signature]
+A score may be summarised by
+\[\Sigma(\mathcal C)=(M,\mathcal O,\mathcal D,\mathcal V,\mathcal H),\]
+where $M$ records meter-symmetry matches, $\mathcal O$ motif orbit representatives and defects, $\mathcal D$ rhythmic superperiods, $\mathcal V$ voice-distribution maps and $\mathcal H$ interval-invariance histograms. A signature is an analytical descriptor, not a complete perceptual measure of originality.
+\end{definition}
+These proposed quantities are not asserted to constitute historically new mathematical discoveries. Their usefulness lies in a transparent, testable application to a real score and in facilitating comparison between compositions.
+
+\section{Musical interpretation and critical evaluation}
+\subsection{Counterpoint versus serialism}
+\emph{Merkurius} is contrapuntal because independent parts have coordinated, nontrivial simultaneous interval relationships and can exchange foreground/background roles. Its transformational use of permutations, inversion and retrograde is recognisably \emph{serial-like}, but a restricted five-class cell is not a conventional strict twelve-tone row: repeated notes are deliberately inserted, compatible heptatonic modes matter, and chordal/harmonic partitions govern the sound. The work's most explanatory category is arguably \emph{transformational counterpoint with modal and symmetric harmonic constraints}, rather than traditional tonal counterpoint or rigorous dodecaphony.
+
+\subsection{What stands out, and what remains to be evaluated}
+The most distinctive \emph{verified} features of this score are: (i) a long exact meter palindrome surviving changes of surface texture; (ii) a highly explicit major-sixth invariant built from contrary leaps of major sevenths and semitones; (iii) related but distinct four- and five-class repeated-note transformations; (iv) an exact correspondence between a pitch-class inversion and a change of compatible modal collection; and (v) complementary augmented triads producing whole-tone counterpoint. These features in combination provide a coherent architectural explanation of the work.
+
+Comparisons with Bach, twentieth-century twelve-tone techniques, Messiaen's modal practice, and post-tonal transformational theory are useful \emph{reference frames}, not evidence that the composition derives from those composers. Lewin's transformational framework gives a standard mathematical language for $T/I$ actions \cite{lewin}; Tymoczko's chord-space perspective provides a different geometric lens on inversion and chord similarity \cite{tymo}. A defensible judgment of aesthetic quality requires looking beyond formal elegance to audible phrasing, density, contrast, pacing, articulation and performance. This report establishes substantial structural ingenuity but does \emph{not} claim world-historical uniqueness or prove that no other composition uses similar methods.
+
+\subsection{Context of the composer's development}
+The composer recalls writing \emph{Merkurius} at roughly nineteen years of age, around 1996, in Music Time software, after earlier composition including a partly handwritten piano concerto begun at about sixteen. This provenance makes the analysis doubly valuable: it can identify which formal constraints may have been consciously constructed and which emerged from musical intuition. The digital transcription's 2026 timestamp must not be mistaken for the original composition date. The next archival step is manuscript comparison, followed by recorded performance or a score-to-audio rendering with careful attention to the very wide registral layout.
+
+\emph{Merkurius} belongs to \emph{Planeterna} (``The Planets''), a series of compositions named after bodies of the solar system, written while the composer studied composition with Peter Lyne at Kapellsberg in Härnösand, Sweden. The series also includes \emph{Charon} for piano, after Pluto's largest moon, and \emph{Ganymedes} for piano, piccolo and cello, after Jupiter's moon Ganymede. Of these, \emph{Merkurius} is perhaps the most mathematical. The cycle was conceived before the composer knew Gustav Holst's orchestral suite \emph{The Planets} (1914--16); the shared subject is a coincidence, not a model.
+
+\section{An experimental and formal verification agenda}
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item \textbf{Source criticism:} photograph or scan any original pages, compare event 19 of measure 19 with the manuscript, and establish whether the unique difference from $I(P_6)$ is intentional.
+\item \textbf{Exact structural audit:} independently parse the MusicXML to reproduce all 22 meter pairs, all 20-event cells, and aligned interval histograms. The provided CSVs and figure generator give a compact starting point.
+\item \textbf{Broader harmonic audit:} classify every simultaneous pitch-class set, all successive voice-leading intervals, and chromatic set classes; distinguish sustained chords, implied triads and transient overlaps.
+\item \textbf{Perceptual study:} make multiple piano recordings/renders with varied registration, tempo and articulation. Compare whether the 44-bar reversal is audible or primarily a composer's structural symmetry.
+\item \textbf{Generator implementation:} enumerate orbit representatives rather than all words; choose collections $\mathcal S$, a duration grammar, invariant interval targets and voice leading bounds. Generate families with controlled $\Delta_g$ anomalies.
+\item \textbf{Formal mathematics:} mechanise \cref{thm:burnside,thm:masked,thm:period,thm:augmented} in Lean. Distinguish elementary arithmetic checks from general group-action proofs and retain independent executable tests.
+\end{enumerate}
+
+\section{Closing perspective}
+The score suggests not a single trick but a \emph{hierarchy of constrained freedoms}: the clock of the composition can be symmetrically fixed; the notes can be permuted; their pitch classes reflected; phrases reversed; rhythmic duplications phased against the note cycle; and registral motion adjusted to keep selected vertical intervals invariant. What the ear hears as harmonic variety may arise from these discrete operations acting on a surprisingly small seed space. The genuine research opportunity is to move from retrospective analysis to a constructive theory of \emph{families of related, distinguishable compositions}—with enough structure to be mathematically explainable, and enough freedom to remain music.
+
+\appendix
+\section{Score-grounded measurement ledger}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{.24\linewidth}p{.23\linewidth}p{.28\linewidth}@{}}\toprule
+Measures & Source material & Mathematical relation & Qualification\\\midrule
+1 & upper $A,A^\flat,G,G^\flat$; lower $C,B,B^\flat,A$ & vertical class 9 repeated & eighth notes, large octave leaps\\
+3 and 5 & descending upper whole tones; lower minor sevenths and leaps & vertical classes $9,8,8,9,9,9,9,9$ & not everywhere invariant\\
+4 / 17 / 36 & four-class fast line & $I(P_4),R(P_4)$ exact & 20 events; staff changes\\
+6 / 19 & five-class fast line & inversion, defect 1 & changed event 19/20\\
+6 / 34 & five-class fast line & exact retrograde & 20 events each\\
+19 / 47 & altered five-class fast line & exact retrograde & 20 events each\\
+13 / 26 / 40 & pairs of augmented triads & $A_r\dot\cup A_{r+2}=W_r$ & aligned class 2 throughout\\
+27 & augmented-triad phase variant & 4 then nine 2s & first event differs\\
+14 / 50 & broad contrary-motion strands & mirror-like reversal, class 9 & exact four-note cells repeated\\
+5--48 & meter sequence & $\mu_b=\mu_{53-b}$ & exact meter only, not entire music\\\bottomrule
+\end{tabular}\caption{Audit trail of principal assertions. Intervals are pitch-class differences (upper minus lower) unless otherwise specified.}\end{table}
+
+\section{A computational and Lean companion}
+The repository includes a \texttt{lean/Merkurius.lean} source file, intended for Lean 4 with Mathlib, with statements for involutive operations, the two exact 20-event retrogrades, the one-event inversion discrepancy, the four-class transformation equalities, the E-Lydian/E-Mixolydian pitch-class mapping, augmented-triad partition, interval invariance and numerical Burnside checks. \textbf{The Lean source has not yet been compiled against Mathlib}; passing arithmetic \texttt{decide}/\texttt{norm\_num} goals is different from formalising and verifying the full general Burnside orbit proof. This is a transparent draft verification artefact, not a claim of complete machine-checked certification.
+
+The study's repository contains the analysed \src{} (blob \texttt{c6fe237b\dots}) in \texttt{score/}, an audit script that re-derives the principal claims directly from it (\texttt{src/analyze\_musicxml.py}), exhaustive checks of the combinatorial claims (\texttt{src/verify\_math.py}) and the figure generator (\texttt{src/generate\_figures.py}); \texttt{make check} runs the first two. The full score is not embedded in this PDF; concise music-derived diagrams and transcriptions are used throughout.
+
+\begin{thebibliography}{9}
+\bibitem{score} Christopher Yamba, \emph{Merkurius}. MusicXML encoding in \texttt{cyamba/simple-yamba-music-pipeline}, \href{https://github.com/cyamba/simple-yamba-music-pipeline/blob/main/completed/Merkurius/Merkurius.musicxml}{GitHub score file}; source blob \texttt{c6fe237b\dots}. Accessed 17 October 2026.
+\bibitem{lewin} David Lewin, \emph{Generalized Musical Intervals and Transformations}. Yale University Press, 1987; Oxford University Press edition, 2007. \href{https://doi.org/10.1093/acprof:oso/9780195317138.001.0001}{DOI: 10.1093/acprof:oso/9780195317138.001.0001}.
+\bibitem{tymo} Dmitri Tymoczko, ``The Geometry of Musical Chords'', \emph{Science} \textbf{313} (2006), 72--74. \href{https://doi.org/10.1126/science.1126287}{DOI: 10.1126/science.1126287}.
+\bibitem{burnside} William Burnside, \emph{Theory of Groups of Finite Order}, 2nd ed., 1911 (group-action enumeration commonly known as Burnside's lemma; also Cauchy--Frobenius lemma).
+\end{thebibliography}
+\end{document}

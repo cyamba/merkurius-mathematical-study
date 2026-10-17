@@ -1,0 +1,55 @@
+Merkurius: a mathematical study
+Copyright (c) 1996, 2026 Christopher Yamba. All rights reserved.
+
+Being able to read this repository does not make it open source: no
+open-source or open-content licence applies to it, and none is implied by its
+being visible.
+
+WHAT THIS COVERS
+
+  - The musical composition "Merkurius" for piano, (c) 1996 Christopher Yamba,
+    from the cycle "Planeterna", in every form in this repository: photographs
+    of the original score, the MusicXML encoding, and every excerpt,
+    transcription, figure or table derived from it.
+  - The article "The Symmetry Architecture of Merkurius", its LaTeX source,
+    typeset PDF and figures, (c) 2026 Christopher Yamba.
+  - All source code, Lean proofs, data and documentation, (c) 2026 Christopher
+    Yamba.
+  - Everything added to this repository later, including compositional
+    techniques and new compositions derived from "Merkurius".
+
+YOU MAY, WITHOUT ASKING
+
+  - View and read this repository on GitHub.
+  - Keep a private copy (for example a clone) for personal study, and run the
+    code and proofs on your own machine to check the analysis.
+  - Quote short excerpts for criticism, review, teaching or research, with
+    attribution, to the extent the law allows (for example the right of
+    quotation, or fair use). Cite as: Christopher Yamba, "Merkurius" (1996),
+    or the article as given in CITATION.cff.
+
+YOU MAY NOT, WITHOUT WRITTEN PERMISSION
+
+  - Copy, publish, distribute, sublicense or sell any part of it.
+  - Modify it or make derivative works from it, including arrangements,
+    adaptations and new compositions, except privately for the study
+    described above.
+  - Use any part of it in other software, products or services, commercial or
+    not.
+  - Perform, record, broadcast or stream "Merkurius" or any other musical work
+    here in public.
+  - Use any part of it to train, fine-tune or evaluate machine-learning models.
+    This is an express reservation of rights under Article 4(3) of Directive
+    (EU) 2019/790 (text and data mining).
+
+GitHub's Terms of Service let GitHub users view and fork public repositories
+on GitHub. That is the only further use permitted, and a fork carries no other
+rights.
+
+The author's moral rights are asserted.
+
+To ask for permission, contact the author through https://github.com/cyamba.
+
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM ITS USE.
