@@ -16,7 +16,7 @@
 \definecolor{violet}{HTML}{785E9A}
 \definecolor{rust}{HTML}{AA4654}
 \definecolor{muted}{HTML}{6C7583}
-\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy,pdftitle={The Symmetry Architecture of Merkurius},pdfauthor={Christopher Yamba and analytical collaboration with ChatGPT}}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy,pdftitle={The Symmetry Architecture of Merkurius},pdfauthor={Christopher Yamba, with analytical collaboration by ChatGPT (1.0) and Claude (1.1)}}
 \titleformat{\section}{\Large\sffamily\bfseries\color{navy}}{\thesection}{.75em}{}
 \titleformat{\subsection}{\large\sffamily\bfseries\color{navy}}{\thesubsection}{.75em}{}
 \titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsubsection}{.75em}{}
@@ -73,25 +73,27 @@
 \end{tikzpicture}
 \vfill
 {\large\textbf{Composer: Christopher Yamba}}\par
-{\normalsize Mathematical and music-theoretical study prepared collaboratively with ChatGPT}\par
+{\normalsize Mathematical and music-theoretical study prepared collaboratively with ChatGPT (edition 1.0) and Claude (edition 1.1)}\par
 \vspace{3mm}
-{\small October 17, 2026 \quad\textbullet\quad Research edition 1.0}\par
+{\small December 22, 2026 \quad\textbullet\quad Research edition 1.1 (edition 1.0: October 17, 2026)}\par
 \vspace{5mm}
-{\footnotesize Evidence: 51-measure MusicXML score of \emph{Merkurius} (1996), from the piano cycle \emph{Planeterna}, written while the composer studied composition with Peter Lyne at Kapellsberg, Härnösand. The date is the composer's own account; the analysis concerns the 2026 digital transcription.}\par
+{\footnotesize Evidence: 51-measure MusicXML score of \emph{Merkurius} (1996), from the piano cycle \emph{Planeterna}, written while the composer studied composition with Peter Lyne at Kapellsberg, Härnösand. The date is the composer's own account; the analysis concerns the digital transcription of December 22, 2026, read from the original print, with five doubtful measures decided by the composer.}\par
 \vspace{3mm}
 {\footnotesize\color{muted} \emph{Merkurius} \copyright\ 1996 Christopher Yamba. This study, its text, figures and code \copyright\ 2026 Christopher Yamba. All rights reserved.}\par
 \end{titlepage}
 
 \begin{abstract}
-We investigate \emph{Merkurius}, a contrapuntal piano composition attributed by its composer to his teenage years, as a structured system of transformations operating at several musical scales. Analysis of its current 51-measure MusicXML transcription establishes an exact 44-measure palindrome of \emph{meter labels}, from measures 5 through 48, centred between measures 26 and 27. A 20-note five-pitch-class cell occurs in two exactly reversed pairs (measures 6/34 and 19/47); the nominal inversion linking the pairs differs at one pitch-class event. A second 20-note four-class family has exact original, inversion and retrograde exemplars (measures 4/17/36). The opening contrapuntal engine preserves a major-sixth pitch-class interval by pairing descending semitones with ascending major sevenths. Three passages (measures 13, 26 and 40) partition a whole-tone collection into complementary augmented triads. We develop a group-theoretic language for these observations; use Burnside's lemma to enumerate inequivalent pitch permutations, marked rhythms and multivoice patterns; prove a modular period formula for cyclic motifs with periodic duplications; and derive a parameterised compositional design space. We separate literal properties of the source from interpretative hypotheses and abstract extensions. A Lean 4 companion supplies machine-checkable candidate statements, although the build environment did not contain Lean and the file has not been compilation-verified.
+We investigate \emph{Merkurius}, a contrapuntal piano composition attributed by its composer to his teenage years, as a structured system of transformations operating at several musical scales. Analysis of its current 51-measure MusicXML transcription establishes an exact 44-measure palindrome of \emph{meter labels}, from measures 5 through 48, centred between measures 26 and 27. Edition 1.1 adds the reason: measures 14 to 50 are derived from measures 1 to 13, which return inverted with the hands exchanged (14 to 26), in retrograde (27 to 39) and in retrograde inversion (40 to 50, with two measures left out). Of these 37 measures 26 are exact in pitch class, rhythm and hand, and 652 of 675 model notes are kept. A 20-note five-pitch-class cell occurs in two exactly reversed pairs (measures 6/34 and 19/47); the nominal inversion linking the pairs differs at one pitch-class event. A second 20-note four-class family has exact original, inversion and retrograde exemplars (measures 4/17/36). The opening contrapuntal engine preserves a major-sixth pitch-class interval by pairing descending semitones with ascending major sevenths. Three passages (measures 13, 26 and 40) partition a whole-tone collection into complementary augmented triads. We develop a group-theoretic language for these observations; use Burnside's lemma to enumerate inequivalent pitch permutations, marked rhythms and multivoice patterns; prove a modular period formula for cyclic motifs with periodic duplications; and derive a parameterised compositional design space. We separate literal properties of the source from interpretative hypotheses and abstract extensions. A Lean 4 companion supplies machine-checkable candidate statements, although the build environment did not contain Lean and the file has not been compilation-verified.
 \end{abstract}
 \tableofcontents
 \newpage
 
 \section{The object of study: score, evidence, and method}
-This study treats the composer's digitally archived \emph{Merkurius} as a primary musical document, not as an illustration pasted onto a generic combinatorics argument. The analysed source is the \href{https://github.com/cyamba/simple-yamba-music-pipeline/blob/main/completed/Merkurius/Merkurius.musicxml}{\textsf{Merkurius MusicXML score on GitHub}} (repository \texttt{cyamba/simple-yamba-music-pipeline}). The retrieved Git blob begins \texttt{c6fe237b} (full SHA in the accompanying README); the XML states a MuseScore encoding date of 2026-10-08. The analytical claims below concern \emph{that particular transcription}. An original manuscript should eventually be collated against it, especially where an isolated note breaks an otherwise exact construction.
+This study treats the composer's digitally archived \emph{Merkurius} as a primary musical document, not as an illustration pasted onto a generic combinatorics argument. The analysed source is \texttt{score/Merkurius.musicxml} in the study's repository, Git blob \texttt{f0243a02} (full SHA in \texttt{score/README.md}). It was read on 21 December 2026 from the composer's original print, all 51 measures, and replaces the October transcription (blob \texttt{c6fe237b}) that edition 1.0 analysed. The analytical claims below concern \emph{that particular transcription}.
 
-The score contains 51 numbered measures, a single piano part on two staves, changing time signatures, both simultaneous notes and distinct contrapuntal lines. The extracted measure inventory has 457 pitched upper-staff events and 473 lower-staff events. We use event rather than sounding voice because chords create multiple simultaneous events. Rests, chord continuations, octave notation and enharmonic spellings require careful interpretation.
+\paragraph{What changed since edition 1.0.} The new reading corrects notes in measures 12, 23, 39, 40 and 49 and removes a left-hand chord in measure 20 that the print does not have. In measures 15, 20, 24, 42 and 46 the print is doubtful or one eighth note short. The composer decided them by ear on 22 December 2026, choosing between prepared alternatives. Some of those alternatives had been suggested by the symmetries of the piece, so \emph{exactness in these five measures and their partners is not independent evidence for the symmetries}. \Cref{sec:fourforms} therefore also reports the result for the print before these decisions. All propositions of edition 1.0 still hold.
+
+The score contains 51 numbered measures, a single piano part on two staves, changing time signatures, both simultaneous notes and distinct contrapuntal lines. The extracted measure inventory has 457 pitched upper-staff events and 470 lower-staff events. We use event rather than sounding voice because chords create multiple simultaneous events. Rests, chord continuations, octave notation and enharmonic spellings require careful interpretation.
 
 \begin{definition}[Encoded note event]
 A pitched event is a tuple $e=(b,t,s,p,d)$: measure $b$, onset $t$ measured in sixteenth-note ticks from the measure beginning, staff $s\in\{U,L\}$, MIDI pitch $p\in\Z$ and duration $d\in\mathbb N$. For chromatic pitch-class analysis we project $\pi(p)=p\bmod12\in\pc$. For rhythmic symmetry we retain the local meter and onsets; for registral counterpoint we retain the actual $p$.
@@ -124,8 +126,39 @@ The source's successive time signatures in measures 5--26 are
 \end{split}\]
 Measures 27--48 contain this list in reverse order. The paired measurement table and its illustration give the 22 finite checks. This establishes meter symmetry, not necessarily exact reversal of the notes in every corresponding bar.
 \end{proof}
-\fig{01_meter_palindrome}{1.0}{Each coloured tile displays an actual measure number and meter. The bottom row is read in reverse measure order; colours agree in all 22 columns. Measures 1--4 and 49--51 are outside the proven core.}
-The core is \emph{not} a claim that all 51 bars form a note-for-note palindrome. Nor is it enough to establish a global auditory retrograde: metre defines a temporal scaffold upon which the composer can place related, displaced, or modified pitch material. Its structural role is nevertheless unusually explicit. A plausible analytical reading is a reflected large form bounded by opening and closing material.
+\fig{01_meter_palindrome}{1.0}{Each coloured tile displays an actual measure number and meter. The bottom row is read in reverse measure order; colours agree in all 22 columns. Measures 1 to 4 and 49 to 51 are outside the palindrome.}
+The core is \emph{not} a claim that all 51 bars form a note-for-note palindrome. Nor is it enough to establish a global auditory retrograde: metre defines a temporal scaffold upon which the composer can place related, displaced, or modified pitch material. Its structural role is nevertheless unusually explicit. \Cref{sec:fourforms} shows where it comes from.
+
+\subsection{The plan behind the palindrome: thirteen measures in four forms}\label{sec:fourforms}
+The palindrome is the visible edge of a larger construction. For a measure $b$ let $E_b$ be its multiset of events $(t,s,\pi(p),d)$ and $\lambda_b$ its length. Define three operations on such a multiset:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $\Rop$ replaces the onset $t$ by $\lambda_b-t-d$ (the measure is read backwards);
+\item $\Iop$ replaces the pitch class $x$ by $-x$, which reflects around $C$, and exchanges the two hands;
+\item $\Rop\Iop$ does both.
+\end{itemize}
+\begin{proposition}[Four forms of one model, source-specific]\label{prop:fourforms}
+Take measures 1 to 13 as the model. For $1\le m\le13$ compare measure $m+13$ with $\Iop(E_m)$, measure $40-m$ with $\Rop(E_m)$ and, for $5\le m\le13$, measure $53-m$ with $\Rop\Iop(E_m)$. Compare measures 49 and 50 with $\Rop\Iop(E_2)$ and $\Rop\Iop(E_1)$. Then every measure from 14 to 50 is used exactly once, and
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item 26 of the 37 measures agree exactly: 14 to 18, 20, 21, 23 to 26; 28, 32 to 36, 38, 39; 40, 41, 42, 45, 46, 49 and 50;
+\item measures 19, 22, 27, 31, 37 and 47 differ from their model in one note each;
+\item measure 30 adds two notes; measures 29 and 43 have the right notes with some of them in another order; measure 44 is the expected form a whole tone higher, with one note changed; measure 48 keeps 10 of 16 notes and is otherwise free.
+\end{enumerate}
+With measure 44 compared at its transposed level, the derived measures keep 236 of 238 model notes in the inversion, 231 of 238 in the retrograde and 185 of 199 in the retrograde inversion.
+\end{proposition}
+\begin{proof}
+Finite comparison of the 37 pairs, carried out by the function \texttt{four\_forms} in \texttt{src/analyze\_musicxml.py}, which asserts every count stated here.
+\end{proof}
+\fig{11_four_forms}{1.0}{The whole piece on one page. Each column is one model measure, each row one of the four forms. Two measures of the last form are left out, and measure 51 is a closing chord.}
+\begin{corollary}[Why the meters are a palindrome]
+Neither operation changes a time signature, so $\mu_{m+13}=\mu_{40-m}=\mu_m$ for $1\le m\le13$. For $14\le b\le26$ put $m=b-13$: then $\mu_{53-b}=\mu_{40-m}=\mu_m=\mu_b$. For $5\le b\le13$ the last form gives $\mu_{53-b}=\mu_b$ directly. Together these are the 22 equalities of \cref{prop:meter}.
+\end{corollary}
+\begin{corollary}[Why there are 51 measures]
+Four complete forms would take $4\cdot13=52$ measures. The last form leaves out the partners of measures 4 and 3, and one closing chord is added: $52-2+1=51$. The omission is also what stops the palindrome at measure 48.
+\end{corollary}
+\begin{remark}[Independence from the 2026 decisions]
+In the print before the composer's decisions of 22 December 2026, with only the missing eighth note of measure 24 filled in, 22 of the 37 measures are exact, and the three forms keep 234 of 238, 231 of 238 and 179 of 199 notes. The plan is therefore a property of the 1996 score. As a rough comparison, applying the same inversion to 346 ordered pairs of measures of equal length that the plan does not relate keeps on average 10 per cent of the notes.
+\end{remark}
+The original, its inversion, its retrograde and its retrograde inversion are the four classical forms of serial technique. Here they act on a passage of thirteen complete measures for two hands, with its rhythm, meter and texture, not on a row of single notes. That the piece \emph{has} this form is a literal statement about the score. How it was planned is a question for the composer, whose own account should be added here.
 
 \subsection{Texture, voice exchange and formal turning points}
 \fig{02_density}{1.0}{Number of pitched note events in each staff (not the count of independently notated voices). Measures 17--20 and 34--36 exhibit striking changes in which staff bears the rapid activity. The dashed line denotes the meter axis.}
@@ -160,7 +193,7 @@ Furthermore $P_{19}$ agrees with $\Iop(P_6)$ at 19 of its 20 event positions, bu
 Event-by-event comparison of the source lists shows equalities under reversal. The chromatic inversion check produces exactly one mismatch, at event 19, $E\mapsto G^\sharp$ relative to the strict inversion word. This is a comparison of pitch classes, not an assertion of performance error.
 \end{proof}
 \fig{03_motif_pianoroll}{1.0}{Piano-roll representation of all four 20-event passages (pitch class, not octave). The highlighted red cells mark the corresponding one-event departure from the mathematically exact inversion quartet. The two reverse relationships are exact.}
-The interesting question is not whether to ``repair'' this note but whether the divergence is intentional variation, a transcription discrepancy, or an element of a more elaborate compositional constraint. \textbf{The score alone cannot choose among these interpretations.} The nearly perfect transformation is itself musically informative.
+A transcription error can now be ruled out: the original print has $G^\sharp$ as event 19 of measure 19, and the same deviation, reversed, as event 2 of measure 47. Whether it is an intentional variation or an element of a more elaborate constraint \textbf{the score alone cannot decide.} The nearly perfect transformation is itself musically informative.
 
 \subsection{Four-note pitch-class family: a second exact system}
 A different cell (measure 4, lower staff) uses the four classes $\{G^\sharp,C^\sharp,F^\sharp,B\}$. Its event word is presented in the figure below. The measure-17 \emph{upper-staff} word is exactly $\Iop(P_4)$, and the measure-36 \emph{lower-staff} word is exactly $\Rop(P_4)$.
@@ -328,18 +361,18 @@ These proposed quantities are not asserted to constitute historically new mathem
 \emph{Merkurius} is contrapuntal because independent parts have coordinated, nontrivial simultaneous interval relationships and can exchange foreground/background roles. Its transformational use of permutations, inversion and retrograde is recognisably \emph{serial-like}, but a restricted five-class cell is not a conventional strict twelve-tone row: repeated notes are deliberately inserted, compatible heptatonic modes matter, and chordal/harmonic partitions govern the sound. The work's most explanatory category is arguably \emph{transformational counterpoint with modal and symmetric harmonic constraints}, rather than traditional tonal counterpoint or rigorous dodecaphony.
 
 \subsection{What stands out, and what remains to be evaluated}
-The most distinctive \emph{verified} features of this score are: (i) a long exact meter palindrome surviving changes of surface texture; (ii) a highly explicit major-sixth invariant built from contrary leaps of major sevenths and semitones; (iii) related but distinct four- and five-class repeated-note transformations; (iv) an exact correspondence between a pitch-class inversion and a change of compatible modal collection; and (v) complementary augmented triads producing whole-tone counterpoint. These features in combination provide a coherent architectural explanation of the work.
+The most distinctive \emph{verified} features of this score are: (i) the derivation of measures 14 to 50 from thirteen model measures in the three other classical forms, with the 44-measure meter palindrome as a consequence; (ii) a highly explicit major-sixth invariant built from contrary leaps of major sevenths and semitones; (iii) related but distinct four- and five-class repeated-note transformations; (iv) an exact correspondence between a pitch-class inversion and a change of compatible modal collection; and (v) complementary augmented triads producing whole-tone counterpoint. These features in combination provide a coherent architectural explanation of the work.
 
 Comparisons with Bach, twentieth-century twelve-tone techniques, Messiaen's modal practice, and post-tonal transformational theory are useful \emph{reference frames}, not evidence that the composition derives from those composers. Lewin's transformational framework gives a standard mathematical language for $T/I$ actions \cite{lewin}; Tymoczko's chord-space perspective provides a different geometric lens on inversion and chord similarity \cite{tymo}. A defensible judgment of aesthetic quality requires looking beyond formal elegance to audible phrasing, density, contrast, pacing, articulation and performance. This report establishes substantial structural ingenuity but does \emph{not} claim world-historical uniqueness or prove that no other composition uses similar methods.
 
 \subsection{Context of the composer's development}
-The composer recalls writing \emph{Merkurius} at roughly nineteen years of age, around 1996, in Music Time software, after earlier composition including a partly handwritten piano concerto begun at about sixteen. This provenance makes the analysis doubly valuable: it can identify which formal constraints may have been consciously constructed and which emerged from musical intuition. The digital transcription's 2026 timestamp must not be mistaken for the original composition date. The next archival step is manuscript comparison, followed by recorded performance or a score-to-audio rendering with careful attention to the very wide registral layout.
+The composer recalls writing \emph{Merkurius} at roughly nineteen years of age, around 1996, in Music Time software, after earlier composition including a partly handwritten piano concerto begun at about sixteen. This provenance makes the analysis doubly valuable: it can identify which formal constraints may have been consciously constructed and which emerged from musical intuition. The digital transcription's 2026 timestamp must not be mistaken for the original composition date. The comparison with the original print has been made for edition 1.1. The next step is a recorded performance or a score-to-audio rendering with careful attention to the very wide registral layout.
 
 \emph{Merkurius} belongs to \emph{Planeterna} (``The Planets''), a series of compositions named after bodies of the solar system, written while the composer studied composition with Peter Lyne at Kapellsberg in Härnösand, Sweden. The series also includes \emph{Charon} for piano, after Pluto's largest moon, and \emph{Ganymedes} for piano, piccolo and cello, after Jupiter's moon Ganymede. Of these, \emph{Merkurius} is perhaps the most mathematical. The cycle was conceived before the composer knew Gustav Holst's orchestral suite \emph{The Planets} (1914--16); the shared subject is a coincidence, not a model.
 
 \section{An experimental and formal verification agenda}
 \begin{enumerate}[leftmargin=*,itemsep=4pt]
-\item \textbf{Source criticism:} photograph or scan any original pages, compare event 19 of measure 19 with the manuscript, and establish whether the unique difference from $I(P_6)$ is intentional.
+\item \textbf{Source criticism:} done for the print in edition 1.1. What remains is the composer's account: was the four-form plan worked out in advance, and are the one-note departures in measures 19, 22, 27, 31, 37 and 47 deliberate?
 \item \textbf{Exact structural audit:} independently parse the MusicXML to reproduce all 22 meter pairs, all 20-event cells, and aligned interval histograms. The provided CSVs and figure generator give a compact starting point.
 \item \textbf{Broader harmonic audit:} classify every simultaneous pitch-class set, all successive voice-leading intervals, and chromatic set classes; distinguish sustained chords, implied triads and transient overlaps.
 \item \textbf{Perceptual study:} make multiple piano recordings/renders with varied registration, tempo and articulation. Compare whether the 44-bar reversal is audible or primarily a composer's structural symmetry.
@@ -348,7 +381,7 @@ The composer recalls writing \emph{Merkurius} at roughly nineteen years of age, 
 \end{enumerate}
 
 \section{Closing perspective}
-The score suggests not a single trick but a \emph{hierarchy of constrained freedoms}: the clock of the composition can be symmetrically fixed; the notes can be permuted; their pitch classes reflected; phrases reversed; rhythmic duplications phased against the note cycle; and registral motion adjusted to keep selected vertical intervals invariant. What the ear hears as harmonic variety may arise from these discrete operations acting on a surprisingly small seed space. The genuine research opportunity is to move from retrospective analysis to a constructive theory of \emph{families of related, distinguishable compositions}—with enough structure to be mathematically explainable, and enough freedom to remain music.
+The score suggests not a single trick but a \emph{hierarchy of constrained freedoms}: the clock of the composition can be symmetrically fixed; the notes can be permuted; their pitch classes reflected; phrases reversed; rhythmic duplications phased against the note cycle; and registral motion adjusted to keep selected vertical intervals invariant. What the ear hears as harmonic variety may arise from these discrete operations acting on a surprisingly small seed space. The genuine research opportunity is to move from retrospective analysis to a constructive theory of \emph{families of related, distinguishable compositions}, with enough structure to be mathematically explainable, and enough freedom to remain music.
 
 \appendix
 \section{Score-grounded measurement ledger}
@@ -364,16 +397,19 @@ Measures & Source material & Mathematical relation & Qualification\\\midrule
 13 / 26 / 40 & pairs of augmented triads & $A_r\dot\cup A_{r+2}=W_r$ & aligned class 2 throughout\\
 27 & augmented-triad phase variant & 4 then nine 2s & first event differs\\
 14 / 50 & broad contrary-motion strands & mirror-like reversal, class 9 & exact four-note cells repeated\\
-5--48 & meter sequence & $\mu_b=\mu_{53-b}$ & exact meter only, not entire music\\\bottomrule
+5--48 & meter sequence & $\mu_b=\mu_{53-b}$ & follows from the four forms\\
+1--13 / 14--26 & whole measures, both hands & $\Iop$, hands exchanged & 11 of 13 exact\\
+1--13 / 39--27 & whole measures, both hands & $\Rop$ & 8 of 13 exact\\
+1, 2, 5--13 / 50, 49, 48--40 & whole measures, both hands & $\Rop\Iop$, hands exchanged & 7 of 11 exact\\\bottomrule
 \end{tabular}\caption{Audit trail of principal assertions. Intervals are pitch-class differences (upper minus lower) unless otherwise specified.}\end{table}
 
 \section{A computational and Lean companion}
 The repository includes a \texttt{lean/Merkurius.lean} source file, intended for Lean 4 with Mathlib, with statements for involutive operations, the two exact 20-event retrogrades, the one-event inversion discrepancy, the four-class transformation equalities, the E-Lydian/E-Mixolydian pitch-class mapping, augmented-triad partition, interval invariance and numerical Burnside checks. \textbf{The Lean source has not yet been compiled against Mathlib}; passing arithmetic \texttt{decide}/\texttt{norm\_num} goals is different from formalising and verifying the full general Burnside orbit proof. This is a transparent draft verification artefact, not a claim of complete machine-checked certification.
 
-The study's repository contains the analysed \src{} (blob \texttt{c6fe237b\dots}) in \texttt{score/}, an audit script that re-derives the principal claims directly from it (\texttt{src/analyze\_musicxml.py}), exhaustive checks of the combinatorial claims (\texttt{src/verify\_math.py}) and the figure generator (\texttt{src/generate\_figures.py}); \texttt{make check} runs the first two. The full score is not embedded in this PDF; concise music-derived diagrams and transcriptions are used throughout.
+The study's repository contains the analysed \src{} (blob \texttt{f0243a02\dots}) in \texttt{score/}, an audit script that re-derives the principal claims directly from it (\texttt{src/analyze\_musicxml.py}), exhaustive checks of the combinatorial claims (\texttt{src/verify\_math.py}) and the figure generator (\texttt{src/generate\_figures.py}); \texttt{make check} runs the first two. The full score is not embedded in this PDF; concise music-derived diagrams and transcriptions are used throughout.
 
 \begin{thebibliography}{9}
-\bibitem{score} Christopher Yamba, \emph{Merkurius}. MusicXML encoding in \texttt{cyamba/simple-yamba-music-pipeline}, \href{https://github.com/cyamba/simple-yamba-music-pipeline/blob/main/completed/Merkurius/Merkurius.musicxml}{GitHub score file}; source blob \texttt{c6fe237b\dots}. Accessed 17 October 2026.
+\bibitem{score} Christopher Yamba, \emph{Merkurius} (1996). Original print, photographed and scanned in \texttt{score/original/}, and MusicXML transcription of 22 December 2026, \texttt{score/Merkurius.musicxml}, blob \texttt{f0243a02\dots}, in \href{https://github.com/cyamba/merkurius-mathematical-study}{\texttt{cyamba/merkurius-mathematical-study}}.
 \bibitem{lewin} David Lewin, \emph{Generalized Musical Intervals and Transformations}. Yale University Press, 1987; Oxford University Press edition, 2007. \href{https://doi.org/10.1093/acprof:oso/9780195317138.001.0001}{DOI: 10.1093/acprof:oso/9780195317138.001.0001}.
 \bibitem{tymo} Dmitri Tymoczko, ``The Geometry of Musical Chords'', \emph{Science} \textbf{313} (2006), 72--74. \href{https://doi.org/10.1126/science.1126287}{DOI: 10.1126/science.1126287}.
 \bibitem{burnside} William Burnside, \emph{Theory of Groups of Finite Order}, 2nd ed., 1911 (group-action enumeration commonly known as Burnside's lemma; also Cauchy--Frobenius lemma).

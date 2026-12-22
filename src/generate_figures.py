@@ -24,7 +24,7 @@ def save(fig,name):
 meter_str='4/4 4/4 4/4 5/4 4/4 5/4 5/8 7/8 5/8 6/8 7/8 6/8 5/8 4/4 4/4 4/4 5/4 4/4 5/4 5/8 7/8 5/8 6/8 7/8 6/8 5/8 5/8 6/8 7/8 6/8 5/8 7/8 5/8 5/4 4/4 5/4 4/4 4/4 4/4 5/8 6/8 7/8 6/8 5/8 7/8 5/8 5/4 4/4 4/4 4/4 4/4'
 meters=meter_str.split(); assert len(meters)==51
 nu=[8,8,8,3,8,3,0,8,18,8,9,6,10,8,8,8,20,8,20,10,8,18,8,7,8,10,10,6,9,10,18,8,0,3,8,3,8,8,8,10,8,7,8,18,8,10,20,8,8,8,7]
-nl=[8,8,8,20,8,20,10,8,18,8,7,8,10,8,8,8,3,8,3,3,8,18,8,9,6,10,10,8,7,8,18,8,10,20,8,20,8,8,8,10,6,9,8,18,8,0,3,8,8,8,5]
+nl=[8,8,8,20,8,20,10,8,18,8,7,8,10,8,8,8,3,8,3,0,8,18,8,9,6,10,10,8,7,8,18,8,10,20,8,20,8,8,8,10,6,9,8,18,8,0,3,8,8,8,5]
 assert len(nu)==len(nl)==51
 assert all(meters[b-1]==meters[53-b-1] for b in range(5,27))
 with open(DATA/'measure_overview.csv','w',newline='') as f:
@@ -42,7 +42,7 @@ for row,start,direction in [(0,5,1),(1,48,-1)]:
         ax.text(x+.44,y+.38,str(b),ha='center',va='center',color='white',fontsize=8,fontweight='bold')
         ax.text(x+.44,y-.23,meters[b-1],ha='center',va='center',color=INK,fontsize=7)
 ax.text(.4,4.2,'Measures 5 to 26  •  forwards',fontsize=11,color=NAVY,fontweight='bold')
-ax.text(.4,2.5,'Measures 48 to 27  •  backwards',fontsize=11,color=NAVY,fontweight='bold')
+ax.text(.4,2.22,'Measures 48 to 27  •  backwards',fontsize=11,color=NAVY,fontweight='bold')
 ax.text(11.4,.45,'Perfect meter-level reflection:  m  ↔  53 − m',ha='center',fontsize=12,color=NAVY)
 ax.plot([0.4,22.28],[2.8,2.8],color=LIGHT,linewidth=1)
 save(fig,'01_meter_palindrome')
@@ -178,3 +178,27 @@ ax.text(6.5,.3,'Add constraints: harmonic interval invariants • symmetrical me
 save(fig,'10_composition_generator')
 
 print('Figures generated:',len(list(figdir.glob('*.pdf'))),'mirror true, five-note bar6 vs bar19 1 mismatch; note count table ready')
+
+# Figure 11 the whole piece as four forms of measures 1 to 13. Departures as audited by src/analyze_musicxml.py
+one={19,22,27,31,37,47}; other={29:'order',30:'2 added',43:'order',44:'up a tone,\n1 note',48:'partly free'}
+rows=[('Original',{m:m for m in range(1,14)}),('Inversion,\nhands exchanged',{m:m+13 for m in range(1,14)}),
+      ('Backwards',{m:40-m for m in range(1,14)}),('Inversion\nbackwards',{**{m:53-m for m in range(5,14)},1:50,2:49})]
+fig,ax=plt.subplots(figsize=(11.8,5.3));ax.set_xlim(-2.1,13.2);ax.set_ylim(-1.25,5.0);ax.axis('off')
+for r,(name,cells) in enumerate(rows):
+    y=3.45-r*1.12;ax.text(-.15,y+.42,name,ha='right',va='center',fontsize=9.5,color=NAVY,fontweight='bold')
+    for m in range(1,14):
+        x=m-.95
+        if m not in cells:
+            ax.add_patch(Rectangle((x,y),.9,.84,facecolor='white',edgecolor='#b9c1cb',linestyle='--'));ax.text(x+.45,y+.42,'left out',ha='center',va='center',fontsize=7,color='#6c7583');continue
+        b=cells[m];note=other.get(b,'1 note' if b in one else '')
+        c=NAVY if r==0 else GOLD if b in other else BLUE if b in one else TEAL
+        ax.add_patch(Rectangle((x,y),.9,.84,facecolor=c,edgecolor='white'))
+        ax.text(x+.45,y+(.56 if note else .42),str(b),ha='center',va='center',color='white',fontsize=11,fontweight='bold')
+        if note: ax.text(x+.45,y+.21,note,ha='center',va='center',color='white',fontsize=6.2)
+for m in range(1,14): ax.text(m-.5,4.45,meters[m-1],ha='center',fontsize=8.5,color=INK)
+ax.text(-.15,4.45,'Meter',ha='right',fontsize=9,color=INK)
+for k,(c,t) in enumerate([(TEAL,'exact'),(BLUE,'one note differs'),(GOLD,'other small change')]):
+    ax.add_patch(Rectangle((.05+k*2.9,-.62),.3,.3,facecolor=c));ax.text(.45+k*2.9,-.47,t,va='center',fontsize=9,color=INK)
+ax.text(12.95,-.47,'Measure 51: closing chord',ha='right',va='center',fontsize=9,color=INK)
+ax.text(.05,-1.05,'Read rows 1 and 2 from left to right, rows 3 and 4 from right to left: that is the order in which the piece is played.',fontsize=8.5,color='#6c7583')
+save(fig,'11_four_forms')
