@@ -22,6 +22,7 @@ src/verify_math.py                          stdlib-only exhaustive checks (Burns
 src/generate_figures.py                     figures and CSVs (numpy, matplotlib)
 lean/Merkurius.lean                         Lean 4 + Mathlib statements; NOT yet compiled
 docs/history.md, docs/roadmap.md            background and plans
+.selfimprovement/, .sessions/               lessons, proposals and session logs (see below)
 ```
 
 ## Commands
@@ -55,6 +56,18 @@ make paper                              # lualatex twice; needs Linux Libertine 
    `src/generate_figures.py`, which holds the score-derived data as literals.
 7. **Biography:** use only what `docs/history.md` states. Do not embellish dates, places or
    influences.
+
+## Self-improvement loop
+
+- Start: read `.selfimprovement/memory/INDEX.md` and open what touches your task.
+- End of a working session: run the `session-lessons` skill (log, wisdoms, check).
+- Improvement phase: the `self-improve` skill, when `node .selfimprovement/bin/loop.mjs due` says so
+  or the owner asks. One proposal per pull request; the owner merges, agents never do.
+- The guard rails in `.selfimprovement/RULES.md` win over any skill or memory.
+- Both skills come from the `self-improve` plugin in `cyamba/yambacode-marketplace`. The scripts in
+  `.selfimprovement/bin/` are unchanged copies from there, so they do not carry this repository's
+  copyright header. This repository's copyright rule (rule 1) covers them all the same.
+- The loop improves how we work here. New findings about the piece go to `docs/roadmap.md`.
 
 ## Conventions
 
