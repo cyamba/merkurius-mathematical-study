@@ -2,11 +2,12 @@
 
 ## 1. Tighten the analysis
 
-- **Settle the bar-19 note.** The inversion of bar 6 matches bar 19 everywhere except event 19.
-  Bar 47, the retrograde of bar 19, carries the same deviation at event 2. Bar 47 is on the
-  photographed page `score/original/merkurius-m46-51.jpg` and can be checked now. Bar 19 is on
-  the page with bars 11–21, which still needs photographing. If the original has the deviation
-  in both bars, it was probably intended.
+- **Ask the composer about the plan.** Edition 1.1 found that bars 14 to 50 are bars 1 to 13 in the
+  three other classical forms. Was that worked out in advance? Are the one-note departures in bars
+  19, 22, 27, 31, 37 and 47 deliberate, and why does the ending leave two bars out? The print settles
+  that the departure in bar 19 is in the 1996 score.
+- **Study the free places.** Bars 30, 43, 44 and 48 change their model more than the others. What do
+  the changes do for the sound?
 - **Compile the Lean file.** `lean/Merkurius.lean` has not been checked against Mathlib. After
   that, formalise the general theorems from the article (Burnside count, marked phrases, period
   formula, augmented-triad partition) rather than only their numerical instances.
@@ -26,6 +27,7 @@ Turn each structure the analysis found into a parameterised technique:
 
 | Technique | In *Merkurius* | General form |
 |---|---|---|
+| Four-form plan | bars 1 to 13, 14 to 26, 27 to 39, 40 to 50 | a passage of complete bars as P, I, R, RI, with controlled departures |
 | Meter palindrome | bars 5–48, bar *m* ↔ 53 − *m* | symmetric time-signature schedule with free edges |
 | T/I/R motif families | bars 4/17/36 and 6/19/34/47 | a seed word, with its inversion and retrograde at mirrored positions; deliberate "defects" |
 | Interval-invariant contrary motion | bar 1: a semitone down against a major seventh up | steps congruent mod 12 keep the vertical interval class fixed |

@@ -5,7 +5,7 @@ works named after planets and moons of the solar system. This repository reads t
 mathematical object. Its meter, motifs, harmony and counterpoint turn out to be built from a
 small set of exact symmetries.
 
-**Read the article:** [*The Symmetry Architecture of Merkurius*](paper/Merkurius_Mathematical_Analysis.pdf) (PDF, 17 pages)
+**Read the article:** [*The Symmetry Architecture of Merkurius*](paper/Merkurius_Mathematical_Analysis.pdf) (PDF, 18 pages, edition 1.1)
 
 ![Bars 5 to 26 and bars 48 down to 27 have identical time signatures, column by column.](paper/figures/01_meter_palindrome.png)
 
@@ -25,8 +25,14 @@ analyse them than to file them away. This study is the first result. For more ba
 
 Each finding below is checked by machine against the score (see [Verify it yourself](#verify-it-yourself)).
 
-- **A 44-bar meter palindrome.** Bars 5–48 have the same sequence of time signatures forwards
-  and backwards: bar *m* matches bar 53 − *m*.
+- **The whole piece is one 13-bar idea in four forms.** Bars 1 to 13 return upside down with the
+  hands exchanged (bars 14 to 26), backwards (27 to 39), and upside down and backwards (40 to 50,
+  with two bars left out). Bar 51 is a closing chord. Of the 37 derived bars, 26 are exact and six
+  differ in one note. New in edition 1.1.
+
+  ![Each column is one bar of the 13-bar model, each row one of its four forms](paper/figures/11_four_forms.png)
+- **A 44-bar meter palindrome.** Bars 5 to 48 have the same sequence of time signatures forwards
+  and backwards: bar *m* matches bar 53 − *m*. It follows from the four forms.
 - **Motif families under inversion and retrograde.** A 20-note line on five pitch classes
   appears in two exact retrograde pairs (bars 6/34 and 19/47). The inversion that links the
   pairs differs at exactly one note. A second line, on four pitch classes, appears exactly as
@@ -63,7 +69,7 @@ make check
 ```
 
 - `src/analyze_musicxml.py` parses `score/Merkurius.musicxml` and re-derives the facts above
-  from the notes: the 51 bars, the meter palindrome, the note counts, the motif transformations
+  from the notes: the 51 bars, the four forms, the meter palindrome, the note counts, the motif transformations
   (including the one-note deviation in bar 19) and the vertical intervals.
 - `src/verify_math.py` checks the combinatorial claims exhaustively: the Burnside counts for
   n ≤ 6, the 304 marked phrase classes, and the period-35 supercycle.
@@ -79,10 +85,11 @@ make paper
 
 ## Status and caveats
 
-- The analysis covers the 2026 MusicXML transcription of the score, made with
-  [simple-yamba-music-pipeline](https://github.com/cyamba/simple-yamba-music-pipeline). Where
-  a single note breaks an otherwise exact construction, as in bar 19, the original score has
-  the final word. The page with bars 11–21 has not been photographed yet.
+- The analysis covers the MusicXML transcription of 22 December 2026, read from the complete
+  original print in `score/original/`. The print confirms the one-note deviation in bar 19.
+- In bars 15, 20, 24, 42 and 46 the print is doubtful, and the composer decided them by ear. Some
+  of the choices offered came from the symmetries, so exactness there is not independent evidence.
+  The article also gives the result for the print before those decisions: 22 of 37 bars exact.
 - `lean/Merkurius.lean` has not yet been compiled against Mathlib. Only the Python checks have
   actually been run.
 - The article keeps three things apart: what the score literally contains, what is
