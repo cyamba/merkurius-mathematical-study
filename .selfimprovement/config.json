@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "defaultBranch": "main",
+  "commands": {
+    "check": [
+      "make check"
+    ],
+    "test": []
+  },
+  "thresholds": {
+    "newWisdoms": 5,
+    "openProposals": 3
+  },
+  "rulesFiles": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "protected": [
+    "LICENSE",
+    "score/"
+  ],
+  "frozen": [
+    "src/analyze_musicxml.py",
+    "src/verify_math.py"
+  ],
+  "memoryIndexMaxLines": 60,
+  "noLongDashes": true,
+  "secretScanIgnore": []
+}
