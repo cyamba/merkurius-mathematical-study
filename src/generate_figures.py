@@ -180,7 +180,7 @@ save(fig,'10_composition_generator')
 print('Figures generated:',len(list(figdir.glob('*.pdf'))),'mirror true, five-note bar6 vs bar19 1 mismatch; note count table ready')
 
 # Figure 11 the whole piece as four forms of measures 1 to 13. Departures as audited by src/analyze_musicxml.py
-one={19,22,27,31,37,47}; other={29:'order',30:'2 added',43:'order',44:'up a tone,\n1 note',48:'partly free'}
+one={19,22,27,31,37,47}; other={29:'order',30:'2 added',43:'order',44:'up a tone,\n1 note'}
 rows=[('Original',{m:m for m in range(1,14)}),('Inversion,\nhands exchanged',{m:m+13 for m in range(1,14)}),
       ('Backwards',{m:40-m for m in range(1,14)}),('Inversion\nbackwards',{**{m:53-m for m in range(5,14)},1:50,2:49})]
 fig,ax=plt.subplots(figsize=(11.8,5.3));ax.set_xlim(-2.1,13.2);ax.set_ylim(-1.25,5.0);ax.axis('off')

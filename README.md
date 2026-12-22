@@ -5,7 +5,7 @@ works named after planets and moons of the solar system. This repository reads t
 mathematical object. Its meter, motifs, harmony and counterpoint turn out to be built from a
 small set of exact symmetries.
 
-**Read the article:** [*The Symmetry Architecture of Merkurius*](paper/Merkurius_Mathematical_Analysis.pdf) (PDF, 18 pages, edition 1.1)
+**Read the article:** [*The Symmetry Architecture of Merkurius*](paper/Merkurius_Mathematical_Analysis.pdf) (PDF, 18 pages, edition 1.2)
 
 ![Bars 5 to 26 and bars 48 down to 27 have identical time signatures, column by column.](paper/figures/01_meter_palindrome.png)
 
@@ -27,8 +27,8 @@ Each finding below is checked by machine against the score (see [Verify it yours
 
 - **The whole piece is one 13-bar idea in four forms.** Bars 1 to 13 return upside down with the
   hands exchanged (bars 14 to 26), backwards (27 to 39), and upside down and backwards (40 to 50,
-  with two bars left out). Bar 51 is a closing chord. Of the 37 derived bars, 26 are exact and six
-  differ in one note. New in edition 1.1.
+  with two bars left out). Bar 51 is a closing chord. Of the 37 derived bars, 27 are exact and six
+  differ in one note. In the 1996 print, 22 are exact.
 
   ![Each column is one bar of the 13-bar model, each row one of its four forms](paper/figures/11_four_forms.png)
 - **A 44-bar meter palindrome.** Bars 5 to 48 have the same sequence of time signatures forwards
@@ -89,7 +89,8 @@ make paper
   original print in `score/original/`. The print confirms the one-note deviation in bar 19.
 - In bars 15, 20, 24, 42 and 46 the print is doubtful, and the composer decided them by ear. Some
   of the choices offered came from the symmetries, so exactness there is not independent evidence.
-  The article also gives the result for the print before those decisions: 22 of 37 bars exact.
+- In bar 48 the print is clear. The composer revised six notes in 2026 so that the bar mirrors bar 5.
+- The article also gives the result for the print before all these decisions: 22 of 37 bars exact.
 - `lean/Merkurius.lean` has not yet been compiled against Mathlib. Only the Python checks have
   actually been run.
 - The article keeps three things apart: what the score literally contains, what is

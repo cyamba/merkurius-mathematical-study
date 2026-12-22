@@ -44,9 +44,11 @@ first of these studies. [roadmap.md](roadmap.md) describes what comes next.
 - `score/original/`: photographs of the original printed score: bars 1–10, 22–33, 34–45 and
   46–51. Bars 11 to 21 come from a
   scan of the same print whose file date is 13 March 2006.
-- `score/Merkurius.musicxml`: the transcription that edition 1.1 of the article analyses, Git blob
-  `f0243a02906bf7a5479bce1fe5ad229f060fcbcb`. It was read from the original print on 2026-12-21. On
-  2026-12-22 the composer decided the doubtful bars 15, 20, 24, 42 and 46 by ear, and the tempo of 120.
+- `score/Merkurius.musicxml`: the transcription that edition 1.2 of the article analyses, Git blob
+  `39da0087325f6de8d492954d333f667a87471776`. It was read from the original print on 2026-12-21. On
+  2026-12-22 the composer decided the doubtful bars 15, 20, 24, 42 and 46 by ear, and the tempo of 120,
+  and revised six notes in bar 48 so that it mirrors bar 5. Edition 1.1 analysed the score with the printed bar 48
+  (blob `f0243a02906bf7a5479bce1fe5ad229f060fcbcb`, in this repository's history).
   Edition 1.0 analysed an earlier transcription, assembled on 2026-10-08 (blob `c6fe237bc0952471dbdc89f48d41c83b6e8f7c73`
   in simple-yamba-music-pipeline, and in this repository's history).
 

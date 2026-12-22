@@ -6,7 +6,7 @@
   three other classical forms. Was that worked out in advance? Are the one-note departures in bars
   19, 22, 27, 31, 37 and 47 deliberate, and why does the ending leave two bars out? The print settles
   that the departure in bar 19 is in the 1996 score.
-- **Study the free places.** Bars 30, 43, 44 and 48 change their model more than the others. What do
+- **Study the free places.** Bars 30, 43 and 44 change their model more than the others, and so does bar 48 in the 1996 print. What do
   the changes do for the sound?
 - **Compile the Lean file.** `lean/Merkurius.lean` has not been checked against Mathlib. After
   that, formalise the general theorems from the article (Burnside count, marked phrases, period

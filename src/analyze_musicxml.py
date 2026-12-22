@@ -5,7 +5,7 @@ Usage:
     python src/analyze_musicxml.py [path/to/Merkurius.musicxml]
 
 Defaults to score/Merkurius.musicxml, the transcription the article analyses
-(Git blob f0243a02906bf7a5479bce1fe5ad229f060fcbcb).
+(Git blob 39da0087325f6de8d492954d333f667a87471776).
 """
 import sys
 from collections import Counter
@@ -54,7 +54,7 @@ def extract_score(path):
 PLAN=([(m+13,m,'I') for m in range(1,14)]+[(40-m,m,'R') for m in range(1,14)]
       +[(53-m,m,'RI') for m in range(5,14)]+[(49,2,'RI'),(50,1,'RI')])
 # Notes of the model bar that the derived bar does not have, for every bar that is not exact.
-DEPARTURES={19:1,22:1,27:1,29:4,30:0,31:1,37:1,43:6,44:1,47:1,48:6}
+DEPARTURES={19:1,22:1,27:1,29:4,30:0,31:1,37:1,43:6,44:1,47:1}
 
 
 def transform(events,length,form,shift=0):
