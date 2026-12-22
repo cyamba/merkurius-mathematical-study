@@ -9,6 +9,8 @@ so these declarations have NOT been mechanically checked here. Compile against
 an up-to-date Mathlib checkout before treating this as a certified development.
 Source: cyamba/simple-yamba-music-pipeline,
 completed/Merkurius/Merkurius.musicxml (blob c6fe237bc0952471dbdc89f48d41c83b6e8f7c73).
+The facts stated here also hold in the score of edition 1.1 (blob f0243a02906bf7a5479bce1fe5ad229f060fcbcb),
+as src/analyze_musicxml.py checks. The four-form plan is not formalised here yet.
 -/
 import Mathlib
 

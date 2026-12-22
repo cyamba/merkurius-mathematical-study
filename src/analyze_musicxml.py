@@ -5,7 +5,7 @@ Usage:
     python src/analyze_musicxml.py [path/to/Merkurius.musicxml]
 
 Defaults to score/Merkurius.musicxml, the transcription the article analyses
-(Git blob c6fe237bc0952471dbdc89f48d41c83b6e8f7c73).
+(Git blob f0243a02906bf7a5479bce1fe5ad229f060fcbcb).
 """
 import sys
 from collections import Counter
@@ -26,7 +26,7 @@ def extract_score(path):
         time=measure.find('attributes/time')
         if time is not None:
             meter=f"{time.findtext('beats')}/{time.findtext('beat-type')}"
-        onset=0; last_onset=0; events=[]
+        onset=0; last_onset=0; length=0; events=[]
         for item in measure:
             tag=item.tag
             if tag=='backup':onset-=int(item.findtext('duration','0'));continue
@@ -44,8 +44,47 @@ def extract_score(path):
                 events.append((staff,tick,value,duration))
             last_onset=tick
             if not chord:onset+=duration
-        result[bar]={'meter':meter,'events':events}
+            length=max(length,onset)
+        result[bar]={'meter':meter,'length':length,'events':events}
     return result
+
+
+# The plan of the piece: (derived bar, model bar, form). Bars 48 down to 40 use the model bars 5 to 13;
+# the ending then goes on with model bars 2 and 1, so 4 and 3 are left out. Bar 51 is a closing chord.
+PLAN=([(m+13,m,'I') for m in range(1,14)]+[(40-m,m,'R') for m in range(1,14)]
+      +[(53-m,m,'RI') for m in range(5,14)]+[(49,2,'RI'),(50,1,'RI')])
+# Notes of the model bar that the derived bar does not have, for every bar that is not exact.
+DEPARTURES={19:1,22:1,27:1,29:4,30:0,31:1,37:1,43:6,44:1,47:1,48:6}
+
+
+def transform(events,length,form,shift=0):
+    """R reverses time. I maps pitch class p to -p (around C) and exchanges the hands. shift transposes."""
+    out=Counter()
+    for staff,on,pitch,dur in events:
+        if 'I' in form: staff,pitch=3-staff,-pitch
+        if 'R' in form: on=length-on-dur
+        out[(staff,on,dur,(pitch+shift)%12)]+=1
+    return out
+
+
+def four_forms(score):
+    for m in range(1,14):
+        assert score[m]['meter']==score[m+13]['meter']==score[40-m]['meter'],m
+    kept={'I':[0,0],'R':[0,0],'RI':[0,0]}; exact=0
+    for bar,m,form in PLAN:
+        model,target=score[m],score[bar]
+        assert model['length']==target['length'],(bar,m)
+        want=transform(model['events'],model['length'],form,2 if bar==44 else 0)
+        have=transform(target['events'],target['length'],'')
+        missing=sum((want-have).values())
+        assert missing==DEPARTURES.get(bar,0),(bar,m,form,missing)
+        if want==have: exact+=1; assert bar not in DEPARTURES
+        else: assert bar in DEPARTURES,bar
+        kept[form][0]+=sum(want.values())-missing; kept[form][1]+=sum(want.values())
+        if bar in (29,43):  # same notes, some of them in another order
+            assert Counter(k[3] for k in want.elements())==Counter(k[3] for k in have.elements())
+    assert sorted(b for b,_,_ in PLAN)==list(range(14,51))
+    return {'exact':exact,**{f:f'{a}/{b}' for f,(a,b) in kept.items()}}
 
 
 def run(path):
@@ -73,9 +112,11 @@ def run(path):
     for bar in [13,26,40]:assert vertical(bar)==[2]*10,(bar,vertical(bar))
     assert vertical(27)==[4]+[2]*9
     evcount=Counter({s:sum(1 for d in score.values() for (st,*_) in d['events'] if st==s) for s in (1,2)})
-    assert (evcount[1],evcount[2])==(457,473),(evcount[1],evcount[2])
+    assert (evcount[1],evcount[2])==(457,470),(evcount[1],evcount[2])
+    form=four_forms(score)
     print(f'PASS: {len(score)} measures, {evcount[1]} upper and {evcount[2]} lower pitched note-events')
     print('PASS: palindrome 5–48; motifs 4/17/36 and 6/19/34/47; harmonic checks')
+    print(f"PASS: four forms of bars 1-13: {form['exact']} of 37 derived bars exact; notes kept I {form['I']}, R {form['R']}, RI {form['RI']}")
     print('NOTABLE: inversion defect at event 19 of bar 19 (relative to bar 6)')
     return score
 
