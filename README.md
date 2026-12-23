@@ -9,6 +9,58 @@ small set of exact symmetries.
 
 ![Bars 5 to 26 and bars 48 down to 27 have identical time signatures, column by column.](paper/figures/01_meter_palindrome.png)
 
+## Watch and listen
+
+Four versions, each with the score on screen. Click a picture to play it on YouTube, or
+[play all four in order](https://www.youtube.com/playlist?list=PLE5gI5cpWfco).
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/4FjGE0QK_YU"><img src="https://i.ytimg.com/vi/4FjGE0QK_YU/maxresdefault.jpg" alt="Watch on YouTube: Merkurius for piano"></a><br>
+      <b>Piano, the original (1996).</b> The score moves with the music, above a map of every note.<br>
+      <a href="https://youtu.be/4FjGE0QK_YU">▶ Watch on YouTube</a> · <a href="https://musescore.com/user/37966796/scores/42342861">Score on MuseScore</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/TRKUFrRogeQ"><img src="https://i.ytimg.com/vi/TRKUFrRogeQ/maxresdefault.jpg" alt="Watch on YouTube: Day: Merkurius for orchestra"></a><br>
+      <b>Day, for orchestra.</b> Quick, dry and glittering. The wide leaps are split between players.<br>
+      <a href="https://youtu.be/TRKUFrRogeQ">▶ Watch on YouTube</a> · <a href="https://musescore.com/user/37966796/scores/42369891">Score on MuseScore</a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/37_ScI3t7xE"><img src="https://i.ytimg.com/vi/37_ScI3t7xE/maxresdefault.jpg" alt="Watch on YouTube: Night: Merkurius for orchestra"></a><br>
+      <b>Night, for orchestra.</b> At half speed, with strings that hold on to some of the notes.<br>
+      <a href="https://youtu.be/37_ScI3t7xE">▶ Watch on YouTube</a> · <a href="https://musescore.com/user/37966796/scores/42370353">Score on MuseScore</a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://youtu.be/SbCZ1ED1Qg4"><img src="https://i.ytimg.com/vi/SbCZ1ED1Qg4/maxresdefault.jpg" alt="Watch on YouTube: Chase: Merkurius for orchestra"></a><br>
+      <b>Chase, for orchestra.</b> With brass, timpani and low strings.<br>
+      <a href="https://youtu.be/SbCZ1ED1Qg4">▶ Watch on YouTube</a> · <a href="https://musescore.com/user/37966796/scores/42370395">Score on MuseScore</a>
+    </td>
+  </tr>
+</table>
+
+The four forms described below are easy to hear: each video names the one you are in. The
+composition is Christopher Yamba's. The three orchestrations were made in December 2026 with an AI
+assistant, Claude, from the piano score. The sound is sampled instruments.
+
+## Read more
+
+**On [christopheryamba.com](https://www.christopheryamba.com)**
+
+- [Merkurius: the symmetry architecture of a piano piece from 1996](https://www.christopheryamba.com/posts/merkurius/),
+  the story of this study in short form
+- [The Planets: my piano pieces from 1996 are on MuseScore](https://www.christopheryamba.com/posts/the-planets-on-musescore/)
+- [Music](https://www.christopheryamba.com/music/), with *Merkurius* and *Venus*
+
+**On [Math Traveler](https://autodidactic-math-traveler.vercel.app)**, with edition 1.0 of the article
+
+- [The article as a blog post](https://autodidactic-math-traveler.vercel.app/blog/merkurius/)
+- [The article in the archive](https://autodidactic-math-traveler.vercel.app/archive/merkurius/)
+
+The newest edition is always the [PDF in this repository](paper/Merkurius_Mathematical_Analysis.pdf).
+
 ## The piece
 
 *Merkurius* was written in 1996, while Christopher Yamba studied composition with Peter Lyne at
